@@ -40,7 +40,7 @@ internal static class DungeonManager
             // Halatali 7.1 is registered by its protected profile for territory 1245.
             { ZoneId.SunkenTempleofQarn, typeof(SunkenTemplofQarn) },
             { ZoneId.DzemaelDarkhold, typeof(DzemaelDarkhold) },
-            { ZoneId.TheThousandMawsOfTotoRak, typeof(ThousandMawsOfTotoRak) },
+            // The standalone Toto-Rak profile registers territory 1039 through ProfileMechanics.
             { ZoneId.HaukkeManor, typeof(HaukkeManor) },
             { ZoneId.BrayfloxsLongstop, typeof(BrayfloxsLongstop) },
             { ZoneId.TheNavel, typeof(Navel) },
