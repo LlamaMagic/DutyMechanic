@@ -31,7 +31,7 @@ internal static class DungeonManager
             { ZoneId.HallOfTheNoviceArena, typeof(HallOfTheNoviceArena) },
             { ZoneId.HallOfTheNoticeWesternLa, typeof(HallOfTheNoviceWesternLa) },
             // The standalone Sastasha profile registers territory 1036 through ProfileMechanics.
-            { ZoneId.TheTamTaraDeepcroft, typeof(TamTaraDeepcroft) },
+            // The standalone Tam-Tara profile registers territory 1037 through ProfileMechanics.
             { ZoneId.CopperbellMines, typeof(CopperbellMines) },
             { ZoneId.TheBowlOfEmbers, typeof(BowlOfEmbers) },
             // Hard-mode clones/helpers share Ifrit's name row but use their own territory.
