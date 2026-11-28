@@ -30,7 +30,7 @@ internal static class DungeonManager
             // 2.0 - A Realm Reborn
             { ZoneId.HallOfTheNoviceArena, typeof(HallOfTheNoviceArena) },
             { ZoneId.HallOfTheNoticeWesternLa, typeof(HallOfTheNoviceWesternLa) },
-            { ZoneId.Sastaha, typeof(Sastasha) },
+            // The standalone Sastasha profile registers territory 1036 through ProfileMechanics.
             { ZoneId.TheTamTaraDeepcroft, typeof(TamTaraDeepcroft) },
             { ZoneId.CopperbellMines, typeof(CopperbellMines) },
             { ZoneId.TheBowlOfEmbers, typeof(BowlOfEmbers) },
