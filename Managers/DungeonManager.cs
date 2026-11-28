@@ -33,7 +33,7 @@ internal static class DungeonManager
             // The standalone Sastasha profile registers territory 1036 through ProfileMechanics.
             // The standalone Tam-Tara profile registers territory 1037 through ProfileMechanics.
             // The standalone Copperbell profile registers territory 1038 through ProfileMechanics.
-            { ZoneId.TheBowlOfEmbers, typeof(BowlOfEmbers) },
+            // The standalone Bowl of Embers profile registers territory 1045 through ProfileMechanics.
             // Hard-mode clones/helpers share Ifrit's name row but use their own territory.
             { (ZoneId)292, typeof(IfritHard) },
             { ZoneId.Halatali, typeof(Halatali) },

@@ -382,14 +382,14 @@ public class DutyMechanicPlugin : BotPlugin
     private async Task<bool> RunTrust()
     {
         // Trial ready checks can arrive before the profile enters combat.
-        if ((WorldManager.ZoneId is 922 or 559 or 992) && ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
+        if ((WorldManager.ZoneId is 922 or 559 or 992 or (ushort)ZoneId.TheBowlOfEmbers) && ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
             await UsefulTasks.HandleReadyCheck();
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.Halatali7_1)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers)
             {
-                // These dungeons return through profile dispatch. Keep the
+                // These duties return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.
                 DisableConflictingPlugins();
                 await MovementHelpers.TryIncreaseMovementSpeedAsync();
