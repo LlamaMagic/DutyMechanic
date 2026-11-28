@@ -110,7 +110,6 @@ public class DutyMechanicPlugin : BotPlugin
             }
         }
         // ARR boss ownership must release even when death/loading skips its hook.
-        Dungeons.CopperbellMines.CheckLifecycle();
         Dungeons.ThousandMawsOfTotoRak.CheckLifecycle();
         Dungeons.HaukkeManor.CheckLifecycle();
         Dungeons.BrayfloxsLongstop.CheckLifecycle();
@@ -315,7 +314,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.Chrysalis.ResetActive();
         Dungeons.AkhAfahHard.ResetActive();
         // Boss ownership is encounter-local and must not survive a stopped run.
-        Dungeons.CopperbellMines.ResetActive();
         Dungeons.ThousandMawsOfTotoRak.ResetActive();
         Dungeons.HaukkeManor.ResetActive();
         Dungeons.BrayfloxsLongstop.ResetActive();
@@ -389,7 +387,7 @@ public class DutyMechanicPlugin : BotPlugin
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.Halatali7_1)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.Halatali7_1)
             {
                 // These dungeons return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.
