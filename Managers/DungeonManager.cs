@@ -177,7 +177,6 @@ internal static class DungeonManager
             // The Meso Terminal duty profile owns territory 1292 through ProfileMechanics.
             // The normal trial has a dedicated territory, so its elevation-aware movement cannot
             // leak into the mechanically different Extreme encounter.
-            { ZoneId.Clyteum, typeof(Clyteum) },
             // Normal Enuo has distinct stack, shelter and arena behavior from Extreme.
             { ZoneId.TheUnmaking, typeof(Unmaking) },
             // Normal Tsukuyomi has its own trial lifecycle and mechanic ownership.
