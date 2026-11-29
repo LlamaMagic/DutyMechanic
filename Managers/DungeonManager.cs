@@ -111,7 +111,7 @@ internal static class DungeonManager
             // The standalone Emanation profile registers territory 719 through ProfileMechanics.
             // The standalone Castrum Abania profile registers territory 1145 through ProfileMechanics.
             // The standalone Ala Mhigo profile registers territory 1146 through ProfileMechanics.
-            { ZoneId.TheRoyalMenagerie, typeof(TheRoyalMenagerie) },
+            // The standalone Royal Menagerie profile registers territory 679 through ProfileMechanics.
             // The standalone Skalla profile registers territory 1172 through ProfileMechanics.
             // The standalone Burn profile registers territory 1173 through ProfileMechanics.
             // The standalone Ghimlyt Dark profile registers territory 1174 through ProfileMechanics.
