@@ -35,7 +35,7 @@ internal static class DungeonManager
             // The standalone Copperbell profile registers territory 1038 through ProfileMechanics.
             // The standalone Bowl of Embers profile registers territory 1045 through ProfileMechanics.
             // Hard-mode clones/helpers share Ifrit's name row but use their own territory.
-            { (ZoneId)292, typeof(IfritHard) },
+            // The standalone profile registers territory 292 through ProfileMechanics.
             { ZoneId.Halatali, typeof(Halatali) },
             // Halatali 7.1 is registered by its protected profile for territory 1245.
             // The standalone Qarn 7.2 profile registers territory 1267 through ProfileMechanics.
