@@ -13,4 +13,10 @@ public static class ProfilePartyMovement
     /// <returns>Whether the existing follow completed, including when no eligible ally is present.</returns>
     public static Task<bool> FollowNearestNpcAllyAsync(CancellationToken cancellation)
         => BattleCharacterExtensions.Follow(MovementHelpers.GetClosestAlly, 0.5f, 0, false, cancellation);
+
+    /// <summary>Follows the nearest NPC damage dealer using DutyMechanic's existing party selection.</summary>
+    /// <param name="cancellation">Cancels any further movement when the profile loses ownership.</param>
+    /// <returns>Whether the existing follow completed, including when no eligible ally is present.</returns>
+    public static Task<bool> FollowNearestNpcDpsAsync(CancellationToken cancellation)
+        => BattleCharacterExtensions.Follow(MovementHelpers.GetClosestDps, 0.5f, 0, false, cancellation);
 }
