@@ -129,7 +129,7 @@ internal static class DungeonManager
             // The Malikah’s Well duty profile owns territory 836 through ProfileMechanics.
             // The Mt. Gulg duty profile owns territory 822 through ProfileMechanics.
             // The Amaurot duty profile owns territory 838 through ProfileMechanics.
-            { ZoneId.TheGrandCosmos, typeof(GrandCosmos) },
+            // The Grand Cosmos duty profile owns territory 884 through ProfileMechanics.
             { ZoneId.AnamnesisAnyder, typeof(AnamnesisAnyder) },
             { ZoneId.TheHeroesGauntlet, typeof(HeroesGauntlet) },
             { ZoneId.MatoyasRelict, typeof(MatoyasRelict) },

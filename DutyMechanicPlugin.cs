@@ -154,7 +154,6 @@ public class DutyMechanicPlugin : BotPlugin
         }
         // Matoya leases must end even when death/loading bypasses the encounter hook.
         Dungeons.MatoyasRelict.CheckLifecycle();
-        Dungeons.GrandCosmos.CheckLifecycle();
         Dungeons.AnamnesisAnyder.CheckKyklopsLifecycle();
         Dungeons.HeroesGauntlet.CheckBerserkerLifecycle();
         Dungeons.AnamnesisAnyder.CheckRukshsLifecycle();
@@ -269,7 +268,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.Alexandria.ResetActive();
         Dungeons.Lahabrea.ResetActive();
         Dungeons.MatoyasRelict.ResetActive();
-        Dungeons.GrandCosmos.ResetActive();
         Dungeons.AnamnesisAnyder.ResetKyklopsActive();
         Dungeons.HeroesGauntlet.ResetBerserkerActive();
         Dungeons.AnamnesisAnyder.ResetRukshsActive();
