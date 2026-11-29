@@ -178,7 +178,6 @@ internal static class DungeonManager
             // The normal trial has a dedicated territory, so its elevation-aware movement cannot
             // leak into the mechanically different Extreme encounter.
             // Normal Enuo has distinct stack, shelter and arena behavior from Extreme.
-            { ZoneId.TheUnmaking, typeof(Unmaking) },
             // Normal Tsukuyomi has its own trial lifecycle and mechanic ownership.
             // The standalone Castrum Fluminis profile registers territory 778 through ProfileMechanics.
         };
