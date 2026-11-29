@@ -60,7 +60,7 @@ internal static class DungeonManager
             { ZoneId.ThePraetorium, typeof(Praetorium) },
             // The standalone profile registers territory 1048 through ProfileMechanics.
             // The reworked Hard trial has its own guard and king choreography.
-            { (ZoneId)1067, typeof(ThornmarchHard) },
+            // The standalone profile registers territory 1067 through ProfileMechanics.
             // Hard-mode Shiva uses spread markers and a stationary Thin Ice response.
             // The standalone profile registers territory 377 through ProfileMechanics.
             // Hard mode retains its ship rails; Extreme uses different arena mechanics.
