@@ -66,7 +66,7 @@ internal static class DungeonManager
             // Hard mode retains its ship rails; Extreme uses different arena mechanics.
             { (ZoneId)281, typeof(WhorleaterHard) },
             // Keep Ramuh's status/marker evidence separate from the Extreme territory.
-            { (ZoneId)374, typeof(StrikingTreeHard) },
+            // The standalone profile registers territory 374 through ProfileMechanics.
             // Nabriales uses two rooms and status-dependent orb/portal positioning.
             { (ZoneId)426, typeof(Chrysalis) },
             { (ZoneId)1052, typeof(Lahabrea) },
