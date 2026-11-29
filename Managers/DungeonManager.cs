@@ -84,7 +84,7 @@ internal static class DungeonManager
             // The Sohm Al duty profile registers territory 1064 through ProfileMechanics.
             // The Aery duty profile registers territory 1065 through ProfileMechanics.
             // The Vault duty profile registers territory 1066 through ProfileMechanics.
-            { ZoneId.TheGreatGubalLibrary, typeof(GreatGubalLibrary) },
+            // The Great Gubal Library duty profile registers territory 1109 through ProfileMechanics.
             { ZoneId.TheAetherochemicalResearchFacility, typeof(AetherochemicalResearchFacility) },
             { ZoneId.TheAntitower, typeof(Antitower) },
             { ZoneId.SohrKai, typeof(SohrKai) },
