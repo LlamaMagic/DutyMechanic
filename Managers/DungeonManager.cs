@@ -150,7 +150,7 @@ internal static class DungeonManager
             // The standalone Alzadaal's Legacy profile owns encounter registration in territory 1050.
             // The Fell Court of Troia duty profile owns territory 1070 through ProfileMechanics.
             // The Lapis Manalis duty profile owns territory 1097 through ProfileMechanics.
-            { ZoneId.TheAetherfont, typeof(Aetherfont) },
+            // The Aetherfont duty profile owns territory 1126 through ProfileMechanics.
             { ZoneId.TheLunarSubterrane, typeof(LunarSubterrane) },
 
             // 6.0 - Endwalker - Fates
