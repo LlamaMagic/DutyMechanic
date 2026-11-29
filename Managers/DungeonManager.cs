@@ -126,7 +126,7 @@ internal static class DungeonManager
             // The Holminster Switch duty profile owns territory 837 through ProfileMechanics.
             // The Dohn Mheg duty profile owns territory 821 through ProfileMechanics.
             // The Qitana Ravel duty profile owns territory 823 through ProfileMechanics.
-            { ZoneId.MalikahsWell, typeof(MalikahsWell) },
+            // The Malikah’s Well duty profile owns territory 836 through ProfileMechanics.
             { ZoneId.MtGulg, typeof(MtGulg) },
             { ZoneId.Amaurot, typeof(Amaurot) },
             { ZoneId.TheGrandCosmos, typeof(GrandCosmos) },
@@ -223,9 +223,6 @@ internal static class DungeonManager
             // Preserve Zot's SideStep lease across the inherited boundary callback.
             if (_currentDungeon is TowerOfZot departingZot)
                 departingZot.PrepareBoundary(leaving: true);
-            // Preserve Malikah's borrowed SideStep value across the base callbacks.
-            if (_currentDungeon is MalikahsWell departingMalikah)
-                departingMalikah.PrepareBoundary(leaving: true);
             await (_currentDungeon?.OnExitDungeonAsync() ?? Task.CompletedTask);
 
             if (AvailableDungeons.TryGetValue(currentZoneId, out Type newDungeon))
@@ -236,8 +233,6 @@ internal static class DungeonManager
                     enteringIhuykatumu.PrepareBoundary(leaving: false);
                 if (_currentDungeon is TowerOfZot enteringZot)
                     enteringZot.PrepareBoundary(leaving: false);
-                if (_currentDungeon is MalikahsWell enteringMalikah)
-                    enteringMalikah.PrepareBoundary(leaving: false);
                 await (_currentDungeon?.OnEnterDungeonAsync() ?? Task.CompletedTask);
             }
             else

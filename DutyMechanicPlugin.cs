@@ -131,7 +131,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Keep Zot cast snapshots and owned input current while profile hooks yield.
         Dungeons.TowerOfZot.CheckLifecycle();
         // Keep Malikah's mechanic ownership and cleanup active through yielding hooks.
-        Dungeons.MalikahsWell.CheckLifecycle();
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         // Keep Titania movement and SideStep cleanup alive through yielding trial hooks.
@@ -276,7 +275,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.MtGulg.ResetActive();
         Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TowerOfZot.ResetActive();
-        Dungeons.MalikahsWell.ResetActive();
         Dungeons.Immaculate.ResetActive();
         Dungeons.TrialDeathRecovery.Release();
         Dungeons.Recollection.ResetActive();
