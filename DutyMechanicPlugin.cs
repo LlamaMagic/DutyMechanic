@@ -305,7 +305,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.IfritHard.ResetActive();
         // The Chrysalis borrows navigation input and must release it on plugin shutdown.
         Dungeons.Chrysalis.ResetActive();
-        Dungeons.AkhAfahHard.ResetActive();
         // Boss ownership is encounter-local and must not survive a stopped run.
         Dungeons.HolminsterSwitch.ResetActive();
         Dungeons.QitanaRavel.ResetActive();
@@ -375,7 +374,7 @@ public class DutyMechanicPlugin : BotPlugin
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377)
             {
                 // These duties return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.

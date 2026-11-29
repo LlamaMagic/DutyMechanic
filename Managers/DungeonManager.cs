@@ -62,7 +62,7 @@ internal static class DungeonManager
             // The reworked Hard trial has its own guard and king choreography.
             { (ZoneId)1067, typeof(ThornmarchHard) },
             // Hard-mode Shiva uses spread markers and a stationary Thin Ice response.
-            { (ZoneId)377, typeof(AkhAfahHard) },
+            // The standalone profile registers territory 377 through ProfileMechanics.
             // Hard mode retains its ship rails; Extreme uses different arena mechanics.
             { (ZoneId)281, typeof(WhorleaterHard) },
             // Keep Ramuh's status/marker evidence separate from the Extreme territory.
