@@ -164,7 +164,7 @@ internal static class DungeonManager
             // The Worqor Lar Dor duty profile owns territory 1195 through ProfileMechanics.
             // The Skydeep Cenote duty profile owns territory 1194 through ProfileMechanics.
             // The Vanguard duty profile owns territory 1198 through ProfileMechanics.
-            { ZoneId.Origenics, typeof(Origenics) },
+            // The Origenics duty profile owns territory 1208 through ProfileMechanics.
             { ZoneId.Everkeep, typeof(Everkeep) },
             // Territory 1202 is registered by its standalone profile.
             { ZoneId.Alexandria, typeof(Alexandria) },
