@@ -45,7 +45,7 @@ internal static class DungeonManager
             // The standalone Brayflox profile registers territory 1041 through ProfileMechanics.
             // The standalone Navel profile registers territory 1046 through ProfileMechanics.
             { ZoneId.HullbreakerIsle, typeof(HullbreakerIsle) },
-            { ZoneId.TheStoneVigil, typeof(StoneVigil) },
+            // The standalone Stone Vigil profile registers territory 1042 through ProfileMechanics.
             { ZoneId.TheHowlingEye, typeof(HowlingEye) },
             // Hard-mode shelter and wind phases are separate from the normal trial.
             { (ZoneId)294, typeof(GarudaHard) },
