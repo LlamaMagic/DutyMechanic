@@ -151,7 +151,7 @@ internal static class DungeonManager
             // The Fell Court of Troia duty profile owns territory 1070 through ProfileMechanics.
             // The Lapis Manalis duty profile owns territory 1097 through ProfileMechanics.
             // The Aetherfont duty profile owns territory 1126 through ProfileMechanics.
-            { ZoneId.TheLunarSubterrane, typeof(LunarSubterrane) },
+            // The Lunar Subterrane duty profile owns territory 1164 through ProfileMechanics.
 
             // 6.0 - Endwalker - Fates
             { ZoneId.UltimaThule, typeof(UltimaThule) },
