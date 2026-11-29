@@ -148,7 +148,7 @@ internal static class DungeonManager
             // The standalone Mothercrystal profile registers territory 995 through ProfileMechanics.
             // The Dead Ends duty profile owns territory 973 through ProfileMechanics.
             // The standalone Alzadaal's Legacy profile owns encounter registration in territory 1050.
-            { ZoneId.TheFellCourtOfTroia, typeof(FellCourtOfTroia) },
+            // The Fell Court of Troia duty profile owns territory 1070 through ProfileMechanics.
             { ZoneId.LapisManalis, typeof(LapisManalis) },
             { ZoneId.TheAetherfont, typeof(Aetherfont) },
             { ZoneId.TheLunarSubterrane, typeof(LunarSubterrane) },
