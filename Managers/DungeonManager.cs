@@ -114,7 +114,7 @@ internal static class DungeonManager
             { ZoneId.TheRoyalMenagerie, typeof(TheRoyalMenagerie) },
             // The standalone Skalla profile registers territory 1172 through ProfileMechanics.
             // The standalone Burn profile registers territory 1173 through ProfileMechanics.
-            { ZoneId.TheGhimlytDark, typeof(GhimlytDark) },
+            // The standalone Ghimlyt Dark profile registers territory 1174 through ProfileMechanics.
 
             // 5.0 - Shadowbringers
             // Story Titania uses a distinct territory from the Extreme trial.
