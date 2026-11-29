@@ -143,7 +143,7 @@ internal static class DungeonManager
             // The Tower of Zot duty profile owns territory 952 through ProfileMechanics.
             // The Tower of Babil duty profile owns territory 969 through ProfileMechanics.
             // The Vanaspati duty profile owns territory 970 through ProfileMechanics.
-            { ZoneId.KtisisHyperboreia, typeof(KtisisHyperboreia) },
+            // The Ktisis Hyperboreia duty profile owns territory 974 through ProfileMechanics.
             { ZoneId.TheAitiascope, typeof(Aitiascope) },
             // The standalone Mothercrystal profile registers territory 995 through ProfileMechanics.
             { ZoneId.TheDeadEnds, typeof(DeadEnds) },

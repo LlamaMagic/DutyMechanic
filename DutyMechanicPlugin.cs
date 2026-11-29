@@ -143,8 +143,6 @@ public class DutyMechanicPlugin : BotPlugin
             // here too so a delayed hook cannot misattribute vulnerability gains.
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         }
-        // Ktisis positioning must release when death/loading bypasses its TreeStart tick.
-        Dungeons.KtisisHyperboreia.CheckLifecycle();
         // Observe impacts even while another coroutine retains TreeStart; otherwise
         // the reported vulnerability time can lag behind the actual sphere hit.
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 974)
@@ -249,7 +247,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Release encounter-owned input even when a stop bypasses its combat hook.
         Dungeons.Alexandria.ResetActive();
         Dungeons.Lahabrea.ResetActive();
-        Dungeons.KtisisHyperboreia.ResetActive();
     }
 
     private void OnBotStart(BotBase bot)
