@@ -95,7 +95,7 @@ internal static class DungeonManager
             { (ZoneId)437, typeof(SingularityReactor) },
             // Containment Bay S1T7 registers territory 517 from its trial profile.
             // Containment Bay P1T6 registers territory 576 from its trial profile.
-            { ZoneId.ContainmentBayZ1T9, typeof(ContainmentBayZ1T9) },
+            // Containment Bay Z1T9 registers territory 637 from its trial profile.
             { ZoneId.AlexanderA1FistoftheFather, typeof(AlexanderA1FistoftheFather) },
             { ZoneId.AlexanderA2CuffoftheFather, typeof(AlexanderA2CuffoftheFather) },
             { ZoneId.AlexanderA3ArmoftheFather, typeof(AlexanderA3ArmoftheFather) },
