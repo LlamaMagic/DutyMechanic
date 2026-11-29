@@ -133,7 +133,7 @@ internal static class DungeonManager
             // The Anamnesis Anyder duty profile owns territory 898 through ProfileMechanics.
             // The Heroes' Gauntlet duty profile owns territory 916 through ProfileMechanics.
             // The Matoya's Relict duty profile owns territory 933 through ProfileMechanics.
-            { ZoneId.Paglthan, typeof(Paglthan) },
+            // The Paglth'an duty profile owns territory 938 through ProfileMechanics.
             // The Shisui duty profile registers territory 1367 through ProfileMechanics.
             { ZoneId.EurekaAnemos, typeof(EurekaAnemos) },
             { ZoneId.EurekaPagos, typeof(EurekaPagos) },
