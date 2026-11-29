@@ -117,16 +117,8 @@ public class DutyMechanicPlugin : BotPlugin
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 823)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         // Keep Dohn's mechanic ownership and cleanup active through yielding hooks.
-        // Babil's stack positioning and native escape share one input owner.
-        Dungeons.TowerOfBabil.CheckBarnabasLifecycle();
         // Keep the Bury movement lease and SideStep cleanup active while hooks yield.
         Dungeons.Ihuykatumu.CheckLifecycle();
-        if (EnableMechanicDiagnostics && TreeRoot.IsRunning && WorldManager.ZoneId == 969)
-        {
-            // The profile can retain TreeStart; sample the marker on the bot pulse.
-            LoggingHelpers.UpdateMechanicDiagnostics(true);
-            Dungeons.TowerOfBabil.ObservePolarityCapture();
-        }
         // Keep Zot cast snapshots and owned input current while profile hooks yield.
         // Keep Malikah's mechanic ownership and cleanup active through yielding hooks.
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
@@ -252,7 +244,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Titan's native escape input and floor callbacks must not survive an exit.
         // Native escape input must not outlive the owning Ifrit run.
         // Boss ownership is encounter-local and must not survive a stopped run.
-        Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TrialDeathRecovery.Release();
         Dungeons.Recollection.ResetActive();
         // Release encounter-owned input even when a stop bypasses its combat hook.

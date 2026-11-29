@@ -141,7 +141,7 @@ internal static class DungeonManager
 
             // 6.0 - Endwalker
             // The Tower of Zot duty profile owns territory 952 through ProfileMechanics.
-            { ZoneId.TheTowerOfBabil, typeof(TowerOfBabil) },
+            // The Tower of Babil duty profile owns territory 969 through ProfileMechanics.
             { ZoneId.Vanaspati, typeof(Vanaspati) },
             { ZoneId.KtisisHyperboreia, typeof(KtisisHyperboreia) },
             { ZoneId.TheAitiascope, typeof(Aitiascope) },
