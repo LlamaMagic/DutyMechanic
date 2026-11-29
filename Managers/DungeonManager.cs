@@ -130,7 +130,7 @@ internal static class DungeonManager
             // The Mt. Gulg duty profile owns territory 822 through ProfileMechanics.
             // The Amaurot duty profile owns territory 838 through ProfileMechanics.
             // The Grand Cosmos duty profile owns territory 884 through ProfileMechanics.
-            { ZoneId.AnamnesisAnyder, typeof(AnamnesisAnyder) },
+            // The Anamnesis Anyder duty profile owns territory 898 through ProfileMechanics.
             { ZoneId.TheHeroesGauntlet, typeof(HeroesGauntlet) },
             { ZoneId.MatoyasRelict, typeof(MatoyasRelict) },
             { ZoneId.Paglthan, typeof(Paglthan) },
