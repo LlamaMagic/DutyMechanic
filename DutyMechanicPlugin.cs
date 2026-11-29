@@ -278,7 +278,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.Lahabrea.ResetActive();
         Dungeons.DyingGasp.ResetActive();
         Dungeons.DyingGaspMechanics.Reset();
-        Dungeons.Amaurot.ResetActive();
         Dungeons.MatoyasRelict.ResetActive();
         Dungeons.GrandCosmos.ResetActive();
         Dungeons.AnamnesisAnyder.ResetKyklopsActive();
