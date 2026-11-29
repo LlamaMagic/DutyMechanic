@@ -112,7 +112,7 @@ internal static class DungeonManager
             // The standalone Castrum Abania profile registers territory 1145 through ProfileMechanics.
             // The standalone Ala Mhigo profile registers territory 1146 through ProfileMechanics.
             { ZoneId.TheRoyalMenagerie, typeof(TheRoyalMenagerie) },
-            { ZoneId.TheDrownedCityOfSkalla, typeof(DrownedCityOfSkalla) },
+            // The standalone Skalla profile registers territory 1172 through ProfileMechanics.
             { ZoneId.TheBurn, typeof(Burn) },
             { ZoneId.TheGhimlytDark, typeof(GhimlytDark) },
 
