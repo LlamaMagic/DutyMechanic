@@ -152,8 +152,6 @@ public class DutyMechanicPlugin : BotPlugin
             // here too so a delayed hook cannot misattribute vulnerability gains.
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         }
-        // Matoya leases must end even when death/loading bypasses the encounter hook.
-        Dungeons.MatoyasRelict.CheckLifecycle();
         Dungeons.Paglthan.CheckPositioningLifecycle();
         // Ktisis positioning must release when death/loading bypasses its TreeStart tick.
         Dungeons.KtisisHyperboreia.CheckLifecycle();
@@ -263,7 +261,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Release encounter-owned input even when a stop bypasses its combat hook.
         Dungeons.Alexandria.ResetActive();
         Dungeons.Lahabrea.ResetActive();
-        Dungeons.MatoyasRelict.ResetActive();
         Dungeons.Paglthan.ResetPositioning();
         Dungeons.KtisisHyperboreia.ResetActive();
     }

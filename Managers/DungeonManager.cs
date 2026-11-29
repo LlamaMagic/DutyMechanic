@@ -132,7 +132,7 @@ internal static class DungeonManager
             // The Grand Cosmos duty profile owns territory 884 through ProfileMechanics.
             // The Anamnesis Anyder duty profile owns territory 898 through ProfileMechanics.
             // The Heroes' Gauntlet duty profile owns territory 916 through ProfileMechanics.
-            { ZoneId.MatoyasRelict, typeof(MatoyasRelict) },
+            // The Matoya's Relict duty profile owns territory 933 through ProfileMechanics.
             { ZoneId.Paglthan, typeof(Paglthan) },
             // The Shisui duty profile registers territory 1367 through ProfileMechanics.
             { ZoneId.EurekaAnemos, typeof(EurekaAnemos) },
