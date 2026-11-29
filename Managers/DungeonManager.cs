@@ -50,7 +50,7 @@ internal static class DungeonManager
             // Hard-mode shelter and wind phases are separate from the normal trial.
             // The standalone profile registers territory 294 through ProfileMechanics.
             // Hard-mode floor collapse and bomb ordering do not use the normal NPC-follow handler.
-            { (ZoneId)293, typeof(TitanHard) },
+            // The standalone profile registers territory 293 through ProfileMechanics.
             { ZoneId.TheAurumVale, typeof(AurumVale) },
             // The Aurum Vale 7.4 profile registers territory 1331 through ProfileMechanics.
             // The standalone profile registers territory 1043 through ProfileMechanics.

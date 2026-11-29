@@ -299,7 +299,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.ThokAstThokHard.ResetActive();
         // Pillar holds must release their borrowed navigation and targeting on stop.
         // Titan's native escape input and floor callbacks must not survive an exit.
-        Dungeons.TitanHard.ResetActive();
         // Native escape input must not outlive the owning Ifrit run.
         // The Chrysalis borrows navigation input and must release it on plugin shutdown.
         Dungeons.Chrysalis.ResetActive();
@@ -372,7 +371,7 @@ public class DutyMechanicPlugin : BotPlugin
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377 or 292 or 294)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377 or 292 or 294 or 293)
             {
                 // These duties return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.
