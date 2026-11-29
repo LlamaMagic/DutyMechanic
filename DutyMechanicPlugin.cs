@@ -137,8 +137,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.MalikahsWell.CheckLifecycle();
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
-        // Keep trial-owned movement and SideStep cleanup alive through yielding hooks.
-        Dungeons.CastrumFluminis.CheckLifecycle();
         // Keep Titania movement and SideStep cleanup alive through yielding trial hooks.
         Dungeons.DancingPlague.CheckLifecycle();
         // Preserve Immaculate input and cleanup while its combat hook yields.
@@ -286,7 +284,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TowerOfZot.ResetActive();
         Dungeons.MalikahsWell.ResetActive();
-        Dungeons.CastrumFluminis.ResetActive();
         Dungeons.DancingPlague.ResetActive();
         Dungeons.Immaculate.ResetActive();
         Dungeons.TrialDeathRecovery.Release();
@@ -337,7 +334,7 @@ public class DutyMechanicPlugin : BotPlugin
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377 or 292 or 294 or 293 or 374 or 281 or 1067 or 426 or (ushort)ZoneId.ThePraetorium or (ushort)ZoneId.SohmAl or 432 or (ushort)ZoneId.TheAery or (ushort)ZoneId.DuskVigil or (ushort)ZoneId.TheVault or (ushort)ZoneId.LimitlessBlue or (ushort)ZoneId.TheGreatGubalLibrary or (ushort)ZoneId.TheAetherochemicalResearchFacility or (ushort)ZoneId.SohrKai or (ushort)ZoneId.Xelphatol or (ushort)ZoneId.BaelsarsWall or (ushort)ZoneId.TheAntitower or (ushort)ZoneId.ContainmentBayP1T6 or (ushort)ZoneId.ContainmentBayS1T7 or (ushort)ZoneId.ContainmentBayZ1T9 or 437 or (ushort)ZoneId.TheSirensongSea or (ushort)ZoneId.ShisuioftheVioletTides or (ushort)ZoneId.BardamsMettle or (ushort)ZoneId.DomaCastle or (ushort)ZoneId.Emanation or (ushort)ZoneId.CastrumAbania or (ushort)ZoneId.AlaMhigo or (ushort)ZoneId.TheDrownedCityOfSkalla or (ushort)ZoneId.TheBurn or (ushort)ZoneId.TheGhimlytDark or (ushort)ZoneId.TheRoyalMenagerie)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377 or 292 or 294 or 293 or 374 or 281 or 1067 or 426 or (ushort)ZoneId.ThePraetorium or (ushort)ZoneId.SohmAl or 432 or (ushort)ZoneId.TheAery or (ushort)ZoneId.DuskVigil or (ushort)ZoneId.TheVault or (ushort)ZoneId.LimitlessBlue or (ushort)ZoneId.TheGreatGubalLibrary or (ushort)ZoneId.TheAetherochemicalResearchFacility or (ushort)ZoneId.SohrKai or (ushort)ZoneId.Xelphatol or (ushort)ZoneId.BaelsarsWall or (ushort)ZoneId.TheAntitower or (ushort)ZoneId.ContainmentBayP1T6 or (ushort)ZoneId.ContainmentBayS1T7 or (ushort)ZoneId.ContainmentBayZ1T9 or 437 or (ushort)ZoneId.TheSirensongSea or (ushort)ZoneId.ShisuioftheVioletTides or (ushort)ZoneId.BardamsMettle or (ushort)ZoneId.DomaCastle or (ushort)ZoneId.Emanation or (ushort)ZoneId.CastrumAbania or (ushort)ZoneId.AlaMhigo or (ushort)ZoneId.TheDrownedCityOfSkalla or (ushort)ZoneId.TheBurn or (ushort)ZoneId.TheGhimlytDark or (ushort)ZoneId.TheRoyalMenagerie or (ushort)ZoneId.CastrumFluminis)
             {
                 // These duties return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.

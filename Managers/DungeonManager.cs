@@ -184,7 +184,7 @@ internal static class DungeonManager
             // Normal Enuo has distinct stack, shelter and arena behavior from Extreme.
             { ZoneId.TheUnmaking, typeof(Unmaking) },
             // Normal Tsukuyomi has its own trial lifecycle and mechanic ownership.
-            { ZoneId.CastrumFluminis, typeof(CastrumFluminis) },
+            // The standalone Castrum Fluminis profile registers territory 778 through ProfileMechanics.
         };
     private static AbstractDungeon _currentDungeon = null;
     private static bool _clear = false;
