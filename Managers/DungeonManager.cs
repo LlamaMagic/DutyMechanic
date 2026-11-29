@@ -92,7 +92,7 @@ internal static class DungeonManager
             // Baelsar's Wall registers territory 1114 from its duty profile.
             // The Limitless Blue duty profile registers territory 436 through ProfileMechanics.
             // Story Thordan has a separate territory from the Extreme trial.
-            { (ZoneId)437, typeof(SingularityReactor) },
+            // The Singularity Reactor profile registers territory 437 through ProfileMechanics.
             // Containment Bay S1T7 registers territory 517 from its trial profile.
             // Containment Bay P1T6 registers territory 576 from its trial profile.
             // Containment Bay Z1T9 registers territory 637 from its trial profile.
