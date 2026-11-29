@@ -134,7 +134,7 @@ internal static class DungeonManager
             { ZoneId.TheHeroesGauntlet, typeof(HeroesGauntlet) },
             { ZoneId.MatoyasRelict, typeof(MatoyasRelict) },
             { ZoneId.Paglthan, typeof(Paglthan) },
-            { ZoneId.ShisuioftheVioletTides, typeof(ShisuioftheVioletTides) },
+            // The Shisui duty profile registers territory 1367 through ProfileMechanics.
             { ZoneId.EurekaAnemos, typeof(EurekaAnemos) },
             { ZoneId.EurekaPagos, typeof(EurekaPagos) },
             { ZoneId.EurekaPyros, typeof(EurekaPyros) },
