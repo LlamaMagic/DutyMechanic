@@ -146,7 +146,7 @@ internal static class DungeonManager
             // The Ktisis Hyperboreia duty profile owns territory 974 through ProfileMechanics.
             // The Aitiascope duty profile owns territory 978 through ProfileMechanics.
             // The standalone Mothercrystal profile registers territory 995 through ProfileMechanics.
-            { ZoneId.TheDeadEnds, typeof(DeadEnds) },
+            // The Dead Ends duty profile owns territory 973 through ProfileMechanics.
             // The standalone Alzadaal's Legacy profile owns encounter registration in territory 1050.
             { ZoneId.TheFellCourtOfTroia, typeof(FellCourtOfTroia) },
             { ZoneId.LapisManalis, typeof(LapisManalis) },
