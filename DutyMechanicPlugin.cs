@@ -375,8 +375,8 @@ public class DutyMechanicPlugin : BotPlugin
 
     private async Task<bool> RunTrust()
     {
-        // Trial ready checks can arrive before the profile enters combat.
-        if ((WorldManager.ZoneId is 922 or 559 or 992 or (ushort)ZoneId.TheBowlOfEmbers) && ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
+        // Keep ready-check handling for trials whose existing owner supplied it.
+        if ((WorldManager.ZoneId is 922 or 559 or 992) && ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
             await UsefulTasks.HandleReadyCheck();
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
