@@ -149,7 +149,7 @@ internal static class DungeonManager
             // The Dead Ends duty profile owns territory 973 through ProfileMechanics.
             // The standalone Alzadaal's Legacy profile owns encounter registration in territory 1050.
             // The Fell Court of Troia duty profile owns territory 1070 through ProfileMechanics.
-            { ZoneId.LapisManalis, typeof(LapisManalis) },
+            // The Lapis Manalis duty profile owns territory 1097 through ProfileMechanics.
             { ZoneId.TheAetherfont, typeof(Aetherfont) },
             { ZoneId.TheLunarSubterrane, typeof(LunarSubterrane) },
 
