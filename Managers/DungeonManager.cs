@@ -87,7 +87,7 @@ internal static class DungeonManager
             // The Great Gubal Library duty profile registers territory 1109 through ProfileMechanics.
             // The Aetherochemical Research Facility profile registers territory 1110 through ProfileMechanics.
             { ZoneId.TheAntitower, typeof(Antitower) },
-            { ZoneId.SohrKai, typeof(SohrKai) },
+            // The Sohr Khai duty profile registers territory 1112 through ProfileMechanics.
             { ZoneId.Xelphatol, typeof(Xelphatol) },
             { ZoneId.BaelsarsWall, typeof(BaelsarsWall) },
             // The Limitless Blue duty profile registers territory 436 through ProfileMechanics.
