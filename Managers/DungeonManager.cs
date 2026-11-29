@@ -147,7 +147,7 @@ internal static class DungeonManager
             { ZoneId.TheAitiascope, typeof(Aitiascope) },
             // The standalone Mothercrystal profile registers territory 995 through ProfileMechanics.
             { ZoneId.TheDeadEnds, typeof(DeadEnds) },
-            { ZoneId.AlzadaalsLegacy, typeof(AlzadaalsLegacy) },
+            // The standalone Alzadaal's Legacy profile owns encounter registration in territory 1050.
             { ZoneId.TheFellCourtOfTroia, typeof(FellCourtOfTroia) },
             { ZoneId.LapisManalis, typeof(LapisManalis) },
             { ZoneId.TheAetherfont, typeof(Aetherfont) },
