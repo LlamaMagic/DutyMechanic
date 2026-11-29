@@ -125,7 +125,7 @@ internal static class DungeonManager
             { (ZoneId)847, typeof(DyingGasp) },
             // The Holminster Switch duty profile owns territory 837 through ProfileMechanics.
             // The Dohn Mheg duty profile owns territory 821 through ProfileMechanics.
-            { ZoneId.TheQitanaRavel, typeof(QitanaRavel) },
+            // The Qitana Ravel duty profile owns territory 823 through ProfileMechanics.
             { ZoneId.MalikahsWell, typeof(MalikahsWell) },
             { ZoneId.MtGulg, typeof(MtGulg) },
             { ZoneId.Amaurot, typeof(Amaurot) },
