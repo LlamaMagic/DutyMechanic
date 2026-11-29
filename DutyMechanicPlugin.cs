@@ -381,7 +381,7 @@ public class DutyMechanicPlugin : BotPlugin
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel)
             {
                 // These duties return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.

@@ -7,6 +7,7 @@ using ff14bot.Behavior;
 using ff14bot.Navigation;
 using ff14bot.Objects;
 using System.Diagnostics;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace DutyMechanic.Extensions;
@@ -64,8 +65,15 @@ internal static class BattleCharacterExtensions
     /// <param name="msWait">Time between movement ticks, in milliseconds.</param>
     /// <param name="useMesh">Whether to use Nav Mesh or move blindly.</param>
     /// <returns><see langword="true"/> if this behavior expected/handled execution.</returns>
-    public static async Task<bool> Follow(this BattleCharacter bc, float followDistance = 0.5f, int msWait = 0, bool useMesh = false)
+    public static Task<bool> Follow(this BattleCharacter bc, float followDistance = 0.5f, int msWait = 0, bool useMesh = false)
+        => Follow(bc, followDistance, msWait, useMesh, CancellationToken.None);
+
+    // Profile-owned follow must stop issuing input when its registration expires.
+    // Existing plugin callers keep the original non-cancellable behavior.
+    internal static async Task<bool> Follow(BattleCharacter bc, float followDistance, int msWait, bool useMesh,
+        CancellationToken cancellation)
     {
+        cancellation.ThrowIfCancellationRequested();
         if (bc == null)
         {
             return true;
@@ -80,6 +88,7 @@ internal static class BattleCharacterExtensions
 
         while (!Core.Me.IsDead && Core.Me.InCombat)
         {
+            cancellation.ThrowIfCancellationRequested();
             curDistance = Core.Me.Distance2D(bc);
             if (curDistance < followDistance)
             {
@@ -109,8 +118,10 @@ internal static class BattleCharacterExtensions
             {
                 Vector3 moveStopDc = bc.Location;
 
-                if (await Coroutine.Wait(100, () => bc.Distance2D() < followDistance || bc.Distance2D(moveStopDc) > 0))
+                if (await Coroutine.Wait(100, () => cancellation.IsCancellationRequested ||
+                    bc.Distance2D() < followDistance || bc.Distance2D(moveStopDc) > 0))
                 {
+                    cancellation.ThrowIfCancellationRequested();
                     if (bc.Distance2D(moveStopDc) > 0)
                     {
                         continue;

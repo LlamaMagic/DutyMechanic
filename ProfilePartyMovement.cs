@@ -1,0 +1,16 @@
+using DutyMechanic.Extensions;
+using DutyMechanic.Helpers;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace DutyMechanic;
+
+/// <summary>Exposes the existing NPC party follow behavior to profile-owned mechanics.</summary>
+public static class ProfilePartyMovement
+{
+    /// <summary>Follows the nearest living NPC ally from DutyMechanic's existing safe party-member list.</summary>
+    /// <param name="cancellation">Cancels any further movement when the profile loses ownership.</param>
+    /// <returns>Whether the existing follow completed, including when no eligible ally is present.</returns>
+    public static Task<bool> FollowNearestNpcAllyAsync(CancellationToken cancellation)
+        => BattleCharacterExtensions.Follow(MovementHelpers.GetClosestAlly, 0.5f, 0, false, cancellation);
+}

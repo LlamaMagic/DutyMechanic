@@ -43,7 +43,7 @@ internal static class DungeonManager
             // The standalone Toto-Rak profile registers territory 1039 through ProfileMechanics.
             // The standalone Haukke Manor profile registers territory 1040 through ProfileMechanics.
             // The standalone Brayflox profile registers territory 1041 through ProfileMechanics.
-            { ZoneId.TheNavel, typeof(Navel) },
+            // The standalone Navel profile registers territory 1046 through ProfileMechanics.
             { ZoneId.HullbreakerIsle, typeof(HullbreakerIsle) },
             { ZoneId.TheStoneVigil, typeof(StoneVigil) },
             { ZoneId.TheHowlingEye, typeof(HowlingEye) },
