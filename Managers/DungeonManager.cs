@@ -80,7 +80,7 @@ internal static class DungeonManager
             // 3.0 - Heavensward
             // Ravana's story trial has different helpers and rail mechanics from Extreme.
             { (ZoneId)432, typeof(ThokAstThokHard) },
-            { ZoneId.DuskVigil, typeof(DuskVigil) },
+            // The Dusk Vigil duty profile registers territory 1366 through ProfileMechanics.
             { ZoneId.SohmAl, typeof(SohmAl) },
             { ZoneId.TheAery, typeof(Aery) },
             { ZoneId.TheVault, typeof(Vault) },
