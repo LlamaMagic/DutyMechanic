@@ -174,7 +174,7 @@ internal static class DungeonManager
             // Normal Recollection has a dedicated territory, so it can be registered without
             // risking activation in the separate Extreme encounter.
             // The Recollection duty profile owns territory 1270 through ProfileMechanics.
-            { ZoneId.MesoTerminal, typeof(MesoTerminal) },
+            // The Meso Terminal duty profile owns territory 1292 through ProfileMechanics.
             { ZoneId.AgelessNecropolis, typeof(AgelessNecropolis) },
             { ZoneId.Mistwake, typeof(Mistwake) },
             // The normal trial has a dedicated territory, so its elevation-aware movement cannot
