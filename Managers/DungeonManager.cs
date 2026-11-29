@@ -106,7 +106,7 @@ internal static class DungeonManager
             // The story trial has a dedicated territory, preventing this conservative normal-mode
             // action set from activating in the mechanically different Extreme encounter.
             { ZoneId.ThePoolOfTribute, typeof(PoolOfTribute) },
-            { ZoneId.BardamsMettle, typeof(BardamsMettle) },
+            // The standalone Bardam profile registers territory 1143 through ProfileMechanics.
             { ZoneId.DomaCastle, typeof(DomaCastle) },
             { ZoneId.Emanation, typeof(Emanation) },
             { ZoneId.CastrumAbania, typeof(CastrumAbania) },
