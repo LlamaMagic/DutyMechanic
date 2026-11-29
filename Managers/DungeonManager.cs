@@ -109,7 +109,7 @@ internal static class DungeonManager
             // The standalone Bardam profile registers territory 1143 through ProfileMechanics.
             // The standalone Doma Castle profile registers territory 1144 through ProfileMechanics.
             // The standalone Emanation profile registers territory 719 through ProfileMechanics.
-            { ZoneId.CastrumAbania, typeof(CastrumAbania) },
+            // The standalone Castrum Abania profile registers territory 1145 through ProfileMechanics.
             { ZoneId.AlaMhigo, typeof(AlaMhigo) },
             { ZoneId.TheRoyalMenagerie, typeof(TheRoyalMenagerie) },
             { ZoneId.TheDrownedCityOfSkalla, typeof(DrownedCityOfSkalla) },
