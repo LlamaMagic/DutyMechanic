@@ -120,7 +120,7 @@ internal static class DungeonManager
             // Story Titania uses a distinct territory from the Extreme trial.
             // The Dancing Plague duty profile owns territory 845 through ProfileMechanics.
             // Innocence normal has its own territory; Extreme uses a different handler.
-            { (ZoneId)846, typeof(Immaculate) },
+            // The Crown of the Immaculate duty profile owns territory 846 through ProfileMechanics.
             // Normal Hades owns its readiness and trial-specific movement leases.
             { (ZoneId)847, typeof(DyingGasp) },
             // The Holminster Switch duty profile owns territory 837 through ProfileMechanics.

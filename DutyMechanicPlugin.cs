@@ -133,8 +133,6 @@ public class DutyMechanicPlugin : BotPlugin
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         // Keep Titania movement and SideStep cleanup alive through yielding trial hooks.
-        // Preserve Immaculate input and cleanup while its combat hook yields.
-        Dungeons.Immaculate.CheckLifecycle();
         // Trial readiness and SideStep ownership survive yielding profile hooks.
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 846)
         {
@@ -273,7 +271,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Boss ownership is encounter-local and must not survive a stopped run.
         Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TowerOfZot.ResetActive();
-        Dungeons.Immaculate.ResetActive();
         Dungeons.TrialDeathRecovery.Release();
         Dungeons.Recollection.ResetActive();
         // Release encounter-owned input even when a stop bypasses its combat hook.
