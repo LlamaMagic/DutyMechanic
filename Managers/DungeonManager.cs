@@ -118,7 +118,7 @@ internal static class DungeonManager
 
             // 5.0 - Shadowbringers
             // Story Titania uses a distinct territory from the Extreme trial.
-            { (ZoneId)845, typeof(DancingPlague) },
+            // The Dancing Plague duty profile owns territory 845 through ProfileMechanics.
             // Innocence normal has its own territory; Extreme uses a different handler.
             { (ZoneId)846, typeof(Immaculate) },
             // Normal Hades owns its readiness and trial-specific movement leases.

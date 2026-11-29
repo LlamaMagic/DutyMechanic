@@ -136,7 +136,6 @@ public class DutyMechanicPlugin : BotPlugin
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         // Keep Titania movement and SideStep cleanup alive through yielding trial hooks.
-        Dungeons.DancingPlague.CheckLifecycle();
         // Preserve Immaculate input and cleanup while its combat hook yields.
         Dungeons.Immaculate.CheckLifecycle();
         // Trial readiness and SideStep ownership survive yielding profile hooks.
@@ -280,7 +279,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TowerOfZot.ResetActive();
         Dungeons.MalikahsWell.ResetActive();
-        Dungeons.DancingPlague.ResetActive();
         Dungeons.Immaculate.ResetActive();
         Dungeons.TrialDeathRecovery.Release();
         Dungeons.Recollection.ResetActive();
