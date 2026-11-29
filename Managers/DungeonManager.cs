@@ -55,7 +55,7 @@ internal static class DungeonManager
             // The Aurum Vale 7.4 profile registers territory 1331 through ProfileMechanics.
             // The standalone profile registers territory 1043 through ProfileMechanics.
             // The standalone profile registers territory 159 through ProfileMechanics.
-            { ZoneId.PharosSirius, typeof(PharosSirius) },
+            // The standalone profile registers territory 160 through ProfileMechanics.
             { ZoneId.TheCopperbellMinesHard, typeof(CopperbellMinesHard) },
             { ZoneId.ThePraetorium, typeof(Praetorium) },
             { ZoneId.ThePortaDecumana, typeof(PortaDecumana) },
