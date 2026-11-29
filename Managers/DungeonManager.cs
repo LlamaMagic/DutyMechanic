@@ -167,7 +167,7 @@ internal static class DungeonManager
             // The Origenics duty profile owns territory 1208 through ProfileMechanics.
             // The Everkeep duty profile owns territory 1200 through ProfileMechanics.
             // Territory 1202 is registered by its standalone profile.
-            { ZoneId.Alexandria, typeof(Alexandria) },
+            // The Alexandria duty profile owns territory 1199 through ProfileMechanics.
             { ZoneId.YuweyawataFieldStation, typeof(YuweyawataFieldStation) },
             { ZoneId.SouthHorn, typeof(SouthHorn) },
             { ZoneId.Underkeep, typeof(Underkeep) },

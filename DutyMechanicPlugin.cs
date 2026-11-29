@@ -99,16 +99,6 @@ public class DutyMechanicPlugin : BotPlugin
         }
         // Retry trial death recovery only when no other plugin owns the hooks.
         Dungeons.TrialDeathRecovery.Update();
-        // Encounter observations and movement must continue while an OrderBot hook yields.
-        if (TreeRoot.IsRunning && WorldManager.ZoneId == 1199)
-        {
-            switch (WorldManager.SubZoneId)
-            {
-                case 4356: Dungeons.Alexandria.ObserveAntivirusOnPulse(); break;
-                case 4495: Dungeons.Alexandria.ObserveAmalgamOnPulse(); break;
-                case 4499: Dungeons.Alexandria.ObserveEliminatorOnPulse(); break;
-            }
-        }
         // Release boss movement and avoidance ownership even when a hook yields.
         // Qitana's cast fences and input cleanup must survive yielding profile hooks.
         // Keep Mt. Gulg ownership and cleanup active while profile hooks yield.
@@ -241,7 +231,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.TrialDeathRecovery.Release();
         Dungeons.Recollection.ResetActive();
         // Release encounter-owned input even when a stop bypasses its combat hook.
-        Dungeons.Alexandria.ResetActive();
         Dungeons.Lahabrea.ResetActive();
     }
 
