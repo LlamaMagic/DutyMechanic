@@ -23,6 +23,11 @@ public static class ProfileMechanics
 {
     /// <summary>Version of the profile mechanic registration contract.</summary>
     public static int ApiVersion => 1;
+
+    /// <summary>Checks the shared NPC party roster for profile-owned encounters.</summary>
+    public static bool IsDutySupportPartyMember(uint npcId)
+        => Data.PartyMembers.AllPartyMemberIds.Contains((Data.PartyMemberId)npcId);
+
     private static readonly object Gate = new();
     private static readonly BotEvents.NeoProfile.NewProfileLoadedDelegate ProfileChanged = _ => Clear();
     private static Registration _current;

@@ -71,7 +71,7 @@ internal static class DungeonManager
             { (ZoneId)426, typeof(Chrysalis) },
             { (ZoneId)1052, typeof(Lahabrea) },
             // The standalone profile registers territory 1062 through ProfileMechanics.
-            { ZoneId.TheKeeperOfTheLake, typeof(KeeperOfTheLake) },
+            // The standalone profile registers territory 1063 through ProfileMechanics.
             { ZoneId.TheStepsOfFaith, typeof(StepsOfFaith) },
 
             // 2.0 Alliance Raids
