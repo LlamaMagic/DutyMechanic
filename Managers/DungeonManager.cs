@@ -68,7 +68,7 @@ internal static class DungeonManager
             // Keep Ramuh's status/marker evidence separate from the Extreme territory.
             // The standalone profile registers territory 374 through ProfileMechanics.
             // Nabriales uses two rooms and status-dependent orb/portal positioning.
-            { (ZoneId)426, typeof(Chrysalis) },
+            // The standalone profile registers territory 426 through ProfileMechanics.
             { (ZoneId)1052, typeof(Lahabrea) },
             // The standalone profile registers territory 1062 through ProfileMechanics.
             // The standalone profile registers territory 1063 through ProfileMechanics.
