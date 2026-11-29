@@ -168,7 +168,6 @@ public class DutyMechanicPlugin : BotPlugin
         {
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         }
-        // AutoParty retains TreeStart: publish Hades hazards on this existing bot-thread pulse.
         if (TreeRoot.IsRunning && BotManager.Current is ff14bot.BotBases.OrderBot)
         {
             if (WorldManager.ZoneId == 847)
@@ -176,8 +175,6 @@ public class DutyMechanicPlugin : BotPlugin
                 LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
             }
 
-            Dungeons.DyingGasp.CheckLifecycle();
-            Dungeons.DyingGaspMechanics.Pulse();
             if (WorldManager.ZoneId is 922 or 992)
             {
                 LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
@@ -192,11 +189,6 @@ public class DutyMechanicPlugin : BotPlugin
                 else ProfileMechanics.SetSuspended(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path, paused);
                 if (!paused) ProfileMechanics.Observe(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path);
             }
-        }
-        else
-        {
-            Dungeons.DyingGasp.ResetActive();
-            Dungeons.DyingGaspMechanics.Reset();
         }
 
         // Keep Royal Menagerie capture available while a yielding profile hook owns TreeStart.
@@ -276,8 +268,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Release encounter-owned input even when a stop bypasses its combat hook.
         Dungeons.Alexandria.ResetActive();
         Dungeons.Lahabrea.ResetActive();
-        Dungeons.DyingGasp.ResetActive();
-        Dungeons.DyingGaspMechanics.Reset();
         Dungeons.MatoyasRelict.ResetActive();
         Dungeons.GrandCosmos.ResetActive();
         Dungeons.AnamnesisAnyder.ResetKyklopsActive();

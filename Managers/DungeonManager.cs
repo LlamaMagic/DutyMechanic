@@ -122,7 +122,7 @@ internal static class DungeonManager
             // Innocence normal has its own territory; Extreme uses a different handler.
             // The Crown of the Immaculate duty profile owns territory 846 through ProfileMechanics.
             // Normal Hades owns its readiness and trial-specific movement leases.
-            { (ZoneId)847, typeof(DyingGasp) },
+            // The Dying Gasp duty profile owns territory 847 through ProfileMechanics.
             // The Holminster Switch duty profile owns territory 837 through ProfileMechanics.
             // The Dohn Mheg duty profile owns territory 821 through ProfileMechanics.
             // The Qitana Ravel duty profile owns territory 823 through ProfileMechanics.
