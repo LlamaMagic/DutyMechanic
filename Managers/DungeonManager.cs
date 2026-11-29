@@ -81,7 +81,7 @@ internal static class DungeonManager
             // Ravana's story trial has different helpers and rail mechanics from Extreme.
             { (ZoneId)432, typeof(ThokAstThokHard) },
             // The Dusk Vigil duty profile registers territory 1366 through ProfileMechanics.
-            { ZoneId.SohmAl, typeof(SohmAl) },
+            // The Sohm Al duty profile registers territory 1064 through ProfileMechanics.
             { ZoneId.TheAery, typeof(Aery) },
             { ZoneId.TheVault, typeof(Vault) },
             { ZoneId.TheGreatGubalLibrary, typeof(GreatGubalLibrary) },
