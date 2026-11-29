@@ -112,7 +112,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Release boss movement and avoidance ownership even when a hook yields.
         // Qitana's cast fences and input cleanup must survive yielding profile hooks.
         // Keep Mt. Gulg ownership and cleanup active while profile hooks yield.
-        Dungeons.MtGulg.CheckLifecycle();
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 822)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 823)
@@ -272,7 +271,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Titan's native escape input and floor callbacks must not survive an exit.
         // Native escape input must not outlive the owning Ifrit run.
         // Boss ownership is encounter-local and must not survive a stopped run.
-        Dungeons.MtGulg.ResetActive();
         Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TowerOfZot.ResetActive();
         Dungeons.Immaculate.ResetActive();

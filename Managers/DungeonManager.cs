@@ -127,7 +127,7 @@ internal static class DungeonManager
             // The Dohn Mheg duty profile owns territory 821 through ProfileMechanics.
             // The Qitana Ravel duty profile owns territory 823 through ProfileMechanics.
             // The Malikah’s Well duty profile owns territory 836 through ProfileMechanics.
-            { ZoneId.MtGulg, typeof(MtGulg) },
+            // The Mt. Gulg duty profile owns territory 822 through ProfileMechanics.
             { ZoneId.Amaurot, typeof(Amaurot) },
             { ZoneId.TheGrandCosmos, typeof(GrandCosmos) },
             { ZoneId.AnamnesisAnyder, typeof(AnamnesisAnyder) },
