@@ -89,7 +89,7 @@ internal static class DungeonManager
             { ZoneId.TheAntitower, typeof(Antitower) },
             // The Sohr Khai duty profile registers territory 1112 through ProfileMechanics.
             // The Xelphatol duty profile registers territory 1113 through ProfileMechanics.
-            { ZoneId.BaelsarsWall, typeof(BaelsarsWall) },
+            // Baelsar's Wall registers territory 1114 from its duty profile.
             // The Limitless Blue duty profile registers territory 436 through ProfileMechanics.
             // Story Thordan has a separate territory from the Extreme trial.
             { (ZoneId)437, typeof(SingularityReactor) },
