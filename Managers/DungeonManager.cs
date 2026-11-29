@@ -86,7 +86,7 @@ internal static class DungeonManager
             // The Vault duty profile registers territory 1066 through ProfileMechanics.
             // The Great Gubal Library duty profile registers territory 1109 through ProfileMechanics.
             // The Aetherochemical Research Facility profile registers territory 1110 through ProfileMechanics.
-            { ZoneId.TheAntitower, typeof(Antitower) },
+            // The Antitower registers territory 1111 from its duty profile.
             // The Sohr Khai duty profile registers territory 1112 through ProfileMechanics.
             // The Xelphatol duty profile registers territory 1113 through ProfileMechanics.
             // Baelsar's Wall registers territory 1114 from its duty profile.
