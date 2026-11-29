@@ -88,7 +88,7 @@ internal static class DungeonManager
             // The Aetherochemical Research Facility profile registers territory 1110 through ProfileMechanics.
             { ZoneId.TheAntitower, typeof(Antitower) },
             // The Sohr Khai duty profile registers territory 1112 through ProfileMechanics.
-            { ZoneId.Xelphatol, typeof(Xelphatol) },
+            // The Xelphatol duty profile registers territory 1113 through ProfileMechanics.
             { ZoneId.BaelsarsWall, typeof(BaelsarsWall) },
             // The Limitless Blue duty profile registers territory 436 through ProfileMechanics.
             // Story Thordan has a separate territory from the Extreme trial.
