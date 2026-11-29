@@ -56,7 +56,7 @@ internal static class DungeonManager
             // The standalone profile registers territory 1043 through ProfileMechanics.
             // The standalone profile registers territory 159 through ProfileMechanics.
             // The standalone profile registers territory 160 through ProfileMechanics.
-            { ZoneId.TheCopperbellMinesHard, typeof(CopperbellMinesHard) },
+            // The standalone profile registers territory 349 through ProfileMechanics.
             { ZoneId.ThePraetorium, typeof(Praetorium) },
             { ZoneId.ThePortaDecumana, typeof(PortaDecumana) },
             // The reworked Hard trial has its own guard and king choreography.
