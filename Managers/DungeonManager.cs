@@ -144,7 +144,7 @@ internal static class DungeonManager
             // The Tower of Babil duty profile owns territory 969 through ProfileMechanics.
             // The Vanaspati duty profile owns territory 970 through ProfileMechanics.
             // The Ktisis Hyperboreia duty profile owns territory 974 through ProfileMechanics.
-            { ZoneId.TheAitiascope, typeof(Aitiascope) },
+            // The Aitiascope duty profile owns territory 978 through ProfileMechanics.
             // The standalone Mothercrystal profile registers territory 995 through ProfileMechanics.
             { ZoneId.TheDeadEnds, typeof(DeadEnds) },
             // The standalone Alzadaal's Legacy profile owns encounter registration in territory 1050.
