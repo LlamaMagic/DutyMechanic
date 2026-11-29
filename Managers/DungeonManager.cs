@@ -44,7 +44,7 @@ internal static class DungeonManager
             // The standalone Haukke Manor profile registers territory 1040 through ProfileMechanics.
             // The standalone Brayflox profile registers territory 1041 through ProfileMechanics.
             // The standalone Navel profile registers territory 1046 through ProfileMechanics.
-            { ZoneId.HullbreakerIsle, typeof(HullbreakerIsle) },
+            // The standalone profile registers territory 361 through ProfileMechanics.
             // The standalone Stone Vigil profile registers territory 1042 through ProfileMechanics.
             // The standalone Howling Eye profile registers territory 1047 through ProfileMechanics.
             // Hard-mode shelter and wind phases are separate from the normal trial.
