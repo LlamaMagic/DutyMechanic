@@ -93,7 +93,7 @@ internal static class DungeonManager
             // The Limitless Blue duty profile registers territory 436 through ProfileMechanics.
             // Story Thordan has a separate territory from the Extreme trial.
             { (ZoneId)437, typeof(SingularityReactor) },
-            { ZoneId.ContainmentBayS1T7, typeof(ContainmentBayS1T7) },
+            // Containment Bay S1T7 registers territory 517 from its trial profile.
             // Containment Bay P1T6 registers territory 576 from its trial profile.
             { ZoneId.ContainmentBayZ1T9, typeof(ContainmentBayZ1T9) },
             { ZoneId.AlexanderA1FistoftheFather, typeof(AlexanderA1FistoftheFather) },
