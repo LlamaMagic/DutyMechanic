@@ -113,7 +113,7 @@ internal static class DungeonManager
             // The standalone Ala Mhigo profile registers territory 1146 through ProfileMechanics.
             { ZoneId.TheRoyalMenagerie, typeof(TheRoyalMenagerie) },
             // The standalone Skalla profile registers territory 1172 through ProfileMechanics.
-            { ZoneId.TheBurn, typeof(Burn) },
+            // The standalone Burn profile registers territory 1173 through ProfileMechanics.
             { ZoneId.TheGhimlytDark, typeof(GhimlytDark) },
 
             // 5.0 - Shadowbringers
