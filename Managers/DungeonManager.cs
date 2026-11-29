@@ -48,7 +48,7 @@ internal static class DungeonManager
             // The standalone Stone Vigil profile registers territory 1042 through ProfileMechanics.
             // The standalone Howling Eye profile registers territory 1047 through ProfileMechanics.
             // Hard-mode shelter and wind phases are separate from the normal trial.
-            { (ZoneId)294, typeof(GarudaHard) },
+            // The standalone profile registers territory 294 through ProfileMechanics.
             // Hard-mode floor collapse and bomb ordering do not use the normal NPC-follow handler.
             { (ZoneId)293, typeof(TitanHard) },
             { ZoneId.TheAurumVale, typeof(AurumVale) },
