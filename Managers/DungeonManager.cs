@@ -90,7 +90,7 @@ internal static class DungeonManager
             { ZoneId.SohrKai, typeof(SohrKai) },
             { ZoneId.Xelphatol, typeof(Xelphatol) },
             { ZoneId.BaelsarsWall, typeof(BaelsarsWall) },
-            { ZoneId.LimitlessBlue, typeof(LimitlessBlue) },
+            // The Limitless Blue duty profile registers territory 436 through ProfileMechanics.
             // Story Thordan has a separate territory from the Extreme trial.
             { (ZoneId)437, typeof(SingularityReactor) },
             { ZoneId.ContainmentBayS1T7, typeof(ContainmentBayS1T7) },
