@@ -41,7 +41,7 @@ internal static class DungeonManager
             { ZoneId.SunkenTempleofQarn, typeof(SunkenTemplofQarn) },
             { ZoneId.DzemaelDarkhold, typeof(DzemaelDarkhold) },
             // The standalone Toto-Rak profile registers territory 1039 through ProfileMechanics.
-            { ZoneId.HaukkeManor, typeof(HaukkeManor) },
+            // The standalone Haukke Manor profile registers territory 1040 through ProfileMechanics.
             { ZoneId.BrayfloxsLongstop, typeof(BrayfloxsLongstop) },
             { ZoneId.TheNavel, typeof(Navel) },
             { ZoneId.HullbreakerIsle, typeof(HullbreakerIsle) },
