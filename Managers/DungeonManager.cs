@@ -173,7 +173,7 @@ internal static class DungeonManager
             // The Underkeep duty profile owns territory 1266 through ProfileMechanics.
             // Normal Recollection has a dedicated territory, so it can be registered without
             // risking activation in the separate Extreme encounter.
-            { ZoneId.Recollection, typeof(Recollection) },
+            // The Recollection duty profile owns territory 1270 through ProfileMechanics.
             { ZoneId.MesoTerminal, typeof(MesoTerminal) },
             { ZoneId.AgelessNecropolis, typeof(AgelessNecropolis) },
             { ZoneId.Mistwake, typeof(Mistwake) },

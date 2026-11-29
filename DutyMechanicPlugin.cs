@@ -117,8 +117,6 @@ public class DutyMechanicPlugin : BotPlugin
         {
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         }
-        // Release Recollection's movement owner when its combat hook yields.
-        Dungeons.Recollection.CheckLifecycle();
         // Release Pool of Tribute input even when a combat hook yields.
         Dungeons.PoolOfTributeCoordinator.CheckLifecycle();
         // Trial combat/cutscene coroutines can retain TreeStart. Keep the shared
@@ -229,7 +227,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Native escape input must not outlive the owning Ifrit run.
         // Boss ownership is encounter-local and must not survive a stopped run.
         Dungeons.TrialDeathRecovery.Release();
-        Dungeons.Recollection.ResetActive();
         // Release encounter-owned input even when a stop bypasses its combat hook.
         Dungeons.Lahabrea.ResetActive();
     }
