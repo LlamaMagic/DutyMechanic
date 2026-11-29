@@ -53,7 +53,7 @@ internal static class DungeonManager
             { (ZoneId)293, typeof(TitanHard) },
             { ZoneId.TheAurumVale, typeof(AurumVale) },
             // The Aurum Vale 7.4 profile registers territory 1331 through ProfileMechanics.
-            { ZoneId.CastrumMeridianum, typeof(CastrumMeridianum) },
+            // The standalone profile registers territory 1043 through ProfileMechanics.
             // The standalone profile registers territory 159 through ProfileMechanics.
             { ZoneId.PharosSirius, typeof(PharosSirius) },
             { ZoneId.TheCopperbellMinesHard, typeof(CopperbellMinesHard) },
