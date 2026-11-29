@@ -102,7 +102,7 @@ internal static class DungeonManager
             { ZoneId.AlexanderA4BurdenoftheFather, typeof(AlexanderA4BurdenoftheFather) },
 
             // 4.0 - Stormblood
-            { ZoneId.TheSirensongSea, typeof(SirensongSea) },
+            // The Sirensong Sea profile registers territory 1142 through ProfileMechanics.
             // The story trial has a dedicated territory, preventing this conservative normal-mode
             // action set from activating in the mechanically different Extreme encounter.
             { ZoneId.ThePoolOfTribute, typeof(PoolOfTribute) },
