@@ -60,8 +60,32 @@ public static class ProfileMechanics
         return RegisterCore(zoneId, runAsync, cleanup, onFault, observe);
     }
 
+    /// <summary>
+    /// Registers callbacks with separate suspension and final cleanup. Use this when the
+    /// built-in encounter released transient input during death or loading while retaining
+    /// its native registrations until departure.
+    /// </summary>
+    /// <param name="zoneId">Territory associated with the loaded profile.</param>
+    /// <param name="runAsync">Cooperative encounter callback that observes cancellation.</param>
+    /// <param name="cleanup">Releases owned input and registrations on final teardown or fault.</param>
+    /// <param name="suspend">Releases transient state while the same duty recovers.</param>
+    /// <param name="onFault">Reports a failure so the active profile can recover in place.</param>
+    /// <param name="observe">Optional non-yielding bot-thread observation callback.</param>
+    /// <returns>An idempotent lease that cannot release a successor.</returns>
+    public static IDisposable RegisterProfileWithSuspension(ushort zoneId,
+        Func<CancellationToken, Task<bool>> runAsync, Action cleanup, Action suspend,
+        Action<string> onFault, Action<CancellationToken> observe = null)
+    {
+        if (suspend == null) throw new ArgumentNullException(nameof(suspend));
+        if (onFault == null) throw new ArgumentNullException(nameof(onFault));
+        return RegisterCore(zoneId, runAsync, cleanup, onFault, observe, suspend);
+    }
+
+    /// <summary>Runs the shared damage limit break action after a profile has checked its encounter conditions.</summary>
+    public static Task<bool> UseDamageLimitBreakThreeAsync() => Helpers.CombatHelpers.UseLB3();
+
     private static IDisposable RegisterCore(ushort zoneId, Func<CancellationToken, Task<bool>> runAsync,
-        Action cleanup, Action<string> onFault, Action<CancellationToken> observe)
+        Action cleanup, Action<string> onFault, Action<CancellationToken> observe, Action suspend = null)
     {
         if (zoneId == 0) throw new ArgumentOutOfRangeException(nameof(zoneId));
         if (runAsync == null) throw new ArgumentNullException(nameof(runAsync));
@@ -81,7 +105,7 @@ public static class ProfileMechanics
                 throw new InvalidOperationException("Duty Mechanic is not enabled.");
             if (_current != null || _releasing)
                 throw new InvalidOperationException("The previous profile mechanic must finish releasing first.");
-            _current = new Registration(zoneId, Path.GetFullPath(profilePath), runAsync, cleanup, onFault, observe);
+            _current = new Registration(zoneId, Path.GetFullPath(profilePath), runAsync, cleanup, onFault, observe, suspend ?? cleanup);
             BotEvents.NeoProfile.OnNewProfileLoaded += ProfileChanged;
             return _current;
         }
@@ -189,7 +213,7 @@ public static class ProfileMechanics
         if (!suspended) { registration.Generation.Resume(); return; }
         try
         {
-            if (registration.Generation.Suspend()) registration.Cleanup();
+            if (registration.Generation.Suspend()) registration.Suspend();
         }
         catch (CoroutineStoppedException) { throw; }
         catch (Exception ex) { Fail(registration, ex); }
@@ -286,6 +310,7 @@ public static class ProfileMechanics
         internal readonly string ProfilePath;
         internal readonly Func<CancellationToken, Task<bool>> RunAsync;
         internal readonly Action Cleanup;
+        internal readonly Action Suspend;
         internal readonly Action<string> OnFault;
         internal readonly Action<CancellationToken> Observe;
         internal readonly ProfileMechanicGeneration Generation = new();
@@ -293,12 +318,13 @@ public static class ProfileMechanics
         internal DateTime NextCleanup, NextReleaseCleanup;
 
         internal Registration(ushort zoneId, string profilePath, Func<CancellationToken, Task<bool>> runAsync, Action cleanup,
-            Action<string> onFault, Action<CancellationToken> observe)
+            Action<string> onFault, Action<CancellationToken> observe, Action suspend)
         {
             ZoneId = zoneId;
             ProfilePath = profilePath;
             RunAsync = runAsync;
             Cleanup = cleanup;
+            Suspend = suspend;
             OnFault = onFault;
             Observe = observe;
         }
