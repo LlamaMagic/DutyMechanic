@@ -123,7 +123,7 @@ internal static class DungeonManager
             { (ZoneId)846, typeof(Immaculate) },
             // Normal Hades owns its readiness and trial-specific movement leases.
             { (ZoneId)847, typeof(DyingGasp) },
-            { ZoneId.HolminsterSwitch, typeof(HolminsterSwitch) },
+            // The Holminster Switch duty profile owns territory 837 through ProfileMechanics.
             { ZoneId.DohnMheg, typeof(DohnMheg) },
             { ZoneId.TheQitanaRavel, typeof(QitanaRavel) },
             { ZoneId.MalikahsWell, typeof(MalikahsWell) },
