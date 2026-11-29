@@ -165,7 +165,7 @@ internal static class DungeonManager
             // The Skydeep Cenote duty profile owns territory 1194 through ProfileMechanics.
             // The Vanguard duty profile owns territory 1198 through ProfileMechanics.
             // The Origenics duty profile owns territory 1208 through ProfileMechanics.
-            { ZoneId.Everkeep, typeof(Everkeep) },
+            // The Everkeep duty profile owns territory 1200 through ProfileMechanics.
             // Territory 1202 is registered by its standalone profile.
             { ZoneId.Alexandria, typeof(Alexandria) },
             { ZoneId.YuweyawataFieldStation, typeof(YuweyawataFieldStation) },

@@ -234,7 +234,6 @@ public class DutyMechanicPlugin : BotPlugin
         // The trial's movement owner must not outlive a stop or hook replacement.
         Dungeons.PoolOfTributeCoordinator.Reset();
         // Stop and hook replacement must release the trial movement lease.
-        Dungeons.Everkeep.ResetActive();
         // Pillar holds must release their borrowed navigation and targeting on stop.
         // Titan's native escape input and floor callbacks must not survive an exit.
         // Native escape input must not outlive the owning Ifrit run.
