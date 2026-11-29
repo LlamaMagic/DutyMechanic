@@ -85,7 +85,7 @@ internal static class DungeonManager
             // The Aery duty profile registers territory 1065 through ProfileMechanics.
             // The Vault duty profile registers territory 1066 through ProfileMechanics.
             // The Great Gubal Library duty profile registers territory 1109 through ProfileMechanics.
-            { ZoneId.TheAetherochemicalResearchFacility, typeof(AetherochemicalResearchFacility) },
+            // The Aetherochemical Research Facility profile registers territory 1110 through ProfileMechanics.
             { ZoneId.TheAntitower, typeof(Antitower) },
             { ZoneId.SohrKai, typeof(SohrKai) },
             { ZoneId.Xelphatol, typeof(Xelphatol) },
