@@ -94,7 +94,7 @@ internal static class DungeonManager
             // Story Thordan has a separate territory from the Extreme trial.
             { (ZoneId)437, typeof(SingularityReactor) },
             { ZoneId.ContainmentBayS1T7, typeof(ContainmentBayS1T7) },
-            { ZoneId.ContainmentBayP1T6, typeof(ContainmentBayP1T6) },
+            // Containment Bay P1T6 registers territory 576 from its trial profile.
             { ZoneId.ContainmentBayZ1T9, typeof(ContainmentBayZ1T9) },
             { ZoneId.AlexanderA1FistoftheFather, typeof(AlexanderA1FistoftheFather) },
             { ZoneId.AlexanderA2CuffoftheFather, typeof(AlexanderA2CuffoftheFather) },
