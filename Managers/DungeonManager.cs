@@ -124,7 +124,7 @@ internal static class DungeonManager
             // Normal Hades owns its readiness and trial-specific movement leases.
             { (ZoneId)847, typeof(DyingGasp) },
             // The Holminster Switch duty profile owns territory 837 through ProfileMechanics.
-            { ZoneId.DohnMheg, typeof(DohnMheg) },
+            // The Dohn Mheg duty profile owns territory 821 through ProfileMechanics.
             { ZoneId.TheQitanaRavel, typeof(QitanaRavel) },
             { ZoneId.MalikahsWell, typeof(MalikahsWell) },
             { ZoneId.MtGulg, typeof(MtGulg) },
@@ -217,9 +217,6 @@ internal static class DungeonManager
         if (_currentDungeon?.ZoneId != currentZoneId || _clear)
         {
             //Logger.Debug($"Current dungeon: {_currentDungeon?.ZoneId}, Current zone: {currentZoneId}, Clear flag: {_clear}");
-            // Doma preserves the user’s SideStep setting across the base lifecycle.
-            if (_currentDungeon is DohnMheg departingDohn)
-                departingDohn.PrepareBoundary(leaving: true);
             // Preserve Ihuykatumu's borrowed SideStep state across the base callback.
             if (_currentDungeon is Ihuykatumu departingIhuykatumu)
                 departingIhuykatumu.PrepareBoundary(leaving: true);
@@ -235,8 +232,6 @@ internal static class DungeonManager
             {
                 //Logger.Debug($"Instantiating dungeon class {newDungeon}");
                 _currentDungeon = (AbstractDungeon)Activator.CreateInstance(newDungeon);
-                if (_currentDungeon is DohnMheg enteringDohn)
-                    enteringDohn.PrepareBoundary(leaving: false);
                 if (_currentDungeon is Ihuykatumu enteringIhuykatumu)
                     enteringIhuykatumu.PrepareBoundary(leaving: false);
                 if (_currentDungeon is TowerOfZot enteringZot)

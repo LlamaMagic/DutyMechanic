@@ -119,7 +119,6 @@ public class DutyMechanicPlugin : BotPlugin
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 823)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         // Keep Dohn's mechanic ownership and cleanup active through yielding hooks.
-        Dungeons.DohnMheg.CheckLifecycle();
         // Babil's stack positioning and native escape share one input owner.
         Dungeons.TowerOfBabil.CheckBarnabasLifecycle();
         // Keep the Bury movement lease and SideStep cleanup active while hooks yield.
@@ -278,7 +277,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Boss ownership is encounter-local and must not survive a stopped run.
         Dungeons.QitanaRavel.ResetActive();
         Dungeons.MtGulg.ResetActive();
-        Dungeons.DohnMheg.ResetActive();
         Dungeons.TowerOfBabil.ResetBarnabasActive();
         Dungeons.TowerOfZot.ResetActive();
         Dungeons.MalikahsWell.ResetActive();
