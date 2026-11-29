@@ -140,7 +140,7 @@ internal static class DungeonManager
             { ZoneId.EurekaPyros, typeof(EurekaPyros) },
 
             // 6.0 - Endwalker
-            { ZoneId.TheTowerOfZot, typeof(TowerOfZot) },
+            // The Tower of Zot duty profile owns territory 952 through ProfileMechanics.
             { ZoneId.TheTowerOfBabil, typeof(TowerOfBabil) },
             { ZoneId.Vanaspati, typeof(Vanaspati) },
             { ZoneId.KtisisHyperboreia, typeof(KtisisHyperboreia) },
@@ -220,9 +220,6 @@ internal static class DungeonManager
             // Preserve Ihuykatumu's borrowed SideStep state across the base callback.
             if (_currentDungeon is Ihuykatumu departingIhuykatumu)
                 departingIhuykatumu.PrepareBoundary(leaving: true);
-            // Preserve Zot's SideStep lease across the inherited boundary callback.
-            if (_currentDungeon is TowerOfZot departingZot)
-                departingZot.PrepareBoundary(leaving: true);
             await (_currentDungeon?.OnExitDungeonAsync() ?? Task.CompletedTask);
 
             if (AvailableDungeons.TryGetValue(currentZoneId, out Type newDungeon))
@@ -231,8 +228,6 @@ internal static class DungeonManager
                 _currentDungeon = (AbstractDungeon)Activator.CreateInstance(newDungeon);
                 if (_currentDungeon is Ihuykatumu enteringIhuykatumu)
                     enteringIhuykatumu.PrepareBoundary(leaving: false);
-                if (_currentDungeon is TowerOfZot enteringZot)
-                    enteringZot.PrepareBoundary(leaving: false);
                 await (_currentDungeon?.OnEnterDungeonAsync() ?? Task.CompletedTask);
             }
             else

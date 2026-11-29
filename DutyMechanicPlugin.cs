@@ -128,7 +128,6 @@ public class DutyMechanicPlugin : BotPlugin
             Dungeons.TowerOfBabil.ObservePolarityCapture();
         }
         // Keep Zot cast snapshots and owned input current while profile hooks yield.
-        Dungeons.TowerOfZot.CheckLifecycle();
         // Keep Malikah's mechanic ownership and cleanup active through yielding hooks.
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
@@ -254,7 +253,6 @@ public class DutyMechanicPlugin : BotPlugin
         // Native escape input must not outlive the owning Ifrit run.
         // Boss ownership is encounter-local and must not survive a stopped run.
         Dungeons.TowerOfBabil.ResetBarnabasActive();
-        Dungeons.TowerOfZot.ResetActive();
         Dungeons.TrialDeathRecovery.Release();
         Dungeons.Recollection.ResetActive();
         // Release encounter-owned input even when a stop bypasses its combat hook.
