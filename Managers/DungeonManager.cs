@@ -159,7 +159,7 @@ internal static class DungeonManager
             // 7.0 - Dawntrail
             { ZoneId.AFatherFirst, typeof(FatherFirst) },
             { ZoneId.YakTel, typeof(FeatOfBrotherhood) },
-            { ZoneId.Ihuykatumu, typeof(Ihuykatumu) },
+            // The Ihuykatumu duty profile owns territory 1167 through ProfileMechanics.
             { ZoneId.WorqorZormor, typeof(WorqorZormor) },
             { ZoneId.WorqorLarDor, typeof(WorqorLarDor) },
             { ZoneId.SkydeepCenote, typeof(SkydeepCenote) },
@@ -217,17 +217,12 @@ internal static class DungeonManager
         if (_currentDungeon?.ZoneId != currentZoneId || _clear)
         {
             //Logger.Debug($"Current dungeon: {_currentDungeon?.ZoneId}, Current zone: {currentZoneId}, Clear flag: {_clear}");
-            // Preserve Ihuykatumu's borrowed SideStep state across the base callback.
-            if (_currentDungeon is Ihuykatumu departingIhuykatumu)
-                departingIhuykatumu.PrepareBoundary(leaving: true);
             await (_currentDungeon?.OnExitDungeonAsync() ?? Task.CompletedTask);
 
             if (AvailableDungeons.TryGetValue(currentZoneId, out Type newDungeon))
             {
                 //Logger.Debug($"Instantiating dungeon class {newDungeon}");
                 _currentDungeon = (AbstractDungeon)Activator.CreateInstance(newDungeon);
-                if (_currentDungeon is Ihuykatumu enteringIhuykatumu)
-                    enteringIhuykatumu.PrepareBoundary(leaving: false);
                 await (_currentDungeon?.OnEnterDungeonAsync() ?? Task.CompletedTask);
             }
             else

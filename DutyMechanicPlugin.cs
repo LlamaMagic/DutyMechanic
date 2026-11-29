@@ -117,8 +117,6 @@ public class DutyMechanicPlugin : BotPlugin
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 823)
             LoggingHelpers.UpdateMechanicDiagnostics(EnableMechanicDiagnostics);
         // Keep Dohn's mechanic ownership and cleanup active through yielding hooks.
-        // Keep the Bury movement lease and SideStep cleanup active while hooks yield.
-        Dungeons.Ihuykatumu.CheckLifecycle();
         // Keep Zot cast snapshots and owned input current while profile hooks yield.
         // Keep Malikah's mechanic ownership and cleanup active through yielding hooks.
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 836)
@@ -233,7 +231,6 @@ public class DutyMechanicPlugin : BotPlugin
     {
         // Revoke profile callbacks before another profile or movement owner can take over.
         ProfileMechanics.Clear();
-        Dungeons.Ihuykatumu.ResetActive();
         // The trial's movement owner must not outlive a stop or hook replacement.
         Dungeons.PoolOfTributeCoordinator.Reset();
         // Stop and hook replacement must release the trial movement lease.
