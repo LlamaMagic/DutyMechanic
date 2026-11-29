@@ -54,7 +54,7 @@ internal static class DungeonManager
             { ZoneId.TheAurumVale, typeof(AurumVale) },
             // The Aurum Vale 7.4 profile registers territory 1331 through ProfileMechanics.
             { ZoneId.CastrumMeridianum, typeof(CastrumMeridianum) },
-            { ZoneId.TheWanderersPalace, typeof(WanderersPalace) },
+            // The standalone profile registers territory 159 through ProfileMechanics.
             { ZoneId.PharosSirius, typeof(PharosSirius) },
             { ZoneId.TheCopperbellMinesHard, typeof(CopperbellMinesHard) },
             { ZoneId.ThePraetorium, typeof(Praetorium) },
