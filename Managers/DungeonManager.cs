@@ -38,7 +38,7 @@ internal static class DungeonManager
             { (ZoneId)292, typeof(IfritHard) },
             { ZoneId.Halatali, typeof(Halatali) },
             // Halatali 7.1 is registered by its protected profile for territory 1245.
-            { ZoneId.SunkenTempleofQarn, typeof(SunkenTemplofQarn) },
+            // The standalone Qarn 7.2 profile registers territory 1267 through ProfileMechanics.
             { ZoneId.DzemaelDarkhold, typeof(DzemaelDarkhold) },
             // The standalone Toto-Rak profile registers territory 1039 through ProfileMechanics.
             // The standalone Haukke Manor profile registers territory 1040 through ProfileMechanics.
