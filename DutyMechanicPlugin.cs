@@ -163,7 +163,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.SirensongSea.CheckLifecycle();
         // Vault's scoped movement lease must survive yielding profile hooks.
         Dungeons.Vault.CheckLifecycle();
-        Dungeons.ThokAstThokHard.CheckLifecycle();
         // Trial combat/cutscene coroutines can retain TreeStart. Keep the shared
         // diagnostic collector on the bot-thread pulse for future Ravana captures.
         if (TreeRoot.IsRunning && WorldManager.ZoneId == 432)
@@ -293,8 +292,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.PoolOfTributeCoordinator.Reset();
         // Stop and hook replacement must release the trial movement lease.
         Dungeons.Everkeep.ResetActive();
-        // Ravana's native escape and rail staging share a scoped input owner.
-        Dungeons.ThokAstThokHard.ResetActive();
         // Pillar holds must release their borrowed navigation and targeting on stop.
         // Titan's native escape input and floor callbacks must not survive an exit.
         // Native escape input must not outlive the owning Ifrit run.
@@ -366,7 +363,7 @@ public class DutyMechanicPlugin : BotPlugin
 
         if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
         {
-            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377 or 292 or 294 or 293 or 374 or 281 or 1067 or 426 or (ushort)ZoneId.ThePraetorium or (ushort)ZoneId.SohmAl or (ushort)ZoneId.DuskVigil)
+            if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha or (ushort)ZoneId.TheTamTaraDeepcroft or (ushort)ZoneId.CopperbellMines or (ushort)ZoneId.TheThousandMawsOfTotoRak or (ushort)ZoneId.HaukkeManor or (ushort)ZoneId.BrayfloxsLongstop or (ushort)ZoneId.Halatali7_1 or (ushort)ZoneId.TheBowlOfEmbers or (ushort)ZoneId.TheNavel or (ushort)ZoneId.SunkenTempleofQarn or (ushort)ZoneId.TheStoneVigil or (ushort)ZoneId.TheHowlingEye or (ushort)ZoneId.TheAurumVale7_4 or (ushort)ZoneId.HullbreakerIsle or (ushort)ZoneId.TheWanderersPalace or (ushort)ZoneId.CastrumMeridianum or (ushort)ZoneId.PharosSirius or (ushort)ZoneId.TheCopperbellMinesHard or (ushort)ZoneId.Snowcloak or (ushort)ZoneId.TheKeeperOfTheLake or (ushort)ZoneId.ThePortaDecumana or 377 or 292 or 294 or 293 or 374 or 281 or 1067 or 426 or (ushort)ZoneId.ThePraetorium or (ushort)ZoneId.SohmAl or 432 or (ushort)ZoneId.DuskVigil)
             {
                 // These duties return through profile dispatch. Keep the
                 // standard dungeon setup and diagnostics on its old tick path.

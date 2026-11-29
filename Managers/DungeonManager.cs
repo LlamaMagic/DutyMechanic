@@ -79,7 +79,7 @@ internal static class DungeonManager
 
             // 3.0 - Heavensward
             // Ravana's story trial has different helpers and rail mechanics from Extreme.
-            { (ZoneId)432, typeof(ThokAstThokHard) },
+            // Thok ast Thok (Hard) registers territory 432 from its duty profile.
             // The Dusk Vigil duty profile registers territory 1366 through ProfileMechanics.
             // The Sohm Al duty profile registers territory 1064 through ProfileMechanics.
             { ZoneId.TheAery, typeof(Aery) },
