@@ -70,7 +70,7 @@ internal static class DungeonManager
             // Nabriales uses two rooms and status-dependent orb/portal positioning.
             { (ZoneId)426, typeof(Chrysalis) },
             { (ZoneId)1052, typeof(Lahabrea) },
-            { ZoneId.Snowcloak, typeof(Snowcloak) },
+            // The standalone profile registers territory 1062 through ProfileMechanics.
             { ZoneId.TheKeeperOfTheLake, typeof(KeeperOfTheLake) },
             { ZoneId.TheStepsOfFaith, typeof(StepsOfFaith) },
 
