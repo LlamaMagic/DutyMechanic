@@ -154,7 +154,6 @@ public class DutyMechanicPlugin : BotPlugin
         }
         // Matoya leases must end even when death/loading bypasses the encounter hook.
         Dungeons.MatoyasRelict.CheckLifecycle();
-        Dungeons.HeroesGauntlet.CheckBerserkerLifecycle();
         Dungeons.Paglthan.CheckPositioningLifecycle();
         // Ktisis positioning must release when death/loading bypasses its TreeStart tick.
         Dungeons.KtisisHyperboreia.CheckLifecycle();
@@ -265,7 +264,6 @@ public class DutyMechanicPlugin : BotPlugin
         Dungeons.Alexandria.ResetActive();
         Dungeons.Lahabrea.ResetActive();
         Dungeons.MatoyasRelict.ResetActive();
-        Dungeons.HeroesGauntlet.ResetBerserkerActive();
         Dungeons.Paglthan.ResetPositioning();
         Dungeons.KtisisHyperboreia.ResetActive();
     }
