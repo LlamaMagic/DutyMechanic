@@ -64,7 +64,7 @@ internal static class DungeonManager
             // Hard-mode Shiva uses spread markers and a stationary Thin Ice response.
             // The standalone profile registers territory 377 through ProfileMechanics.
             // Hard mode retains its ship rails; Extreme uses different arena mechanics.
-            { (ZoneId)281, typeof(WhorleaterHard) },
+            // The standalone profile registers territory 281 through ProfileMechanics.
             // Keep Ramuh's status/marker evidence separate from the Extreme territory.
             // The standalone profile registers territory 374 through ProfileMechanics.
             // Nabriales uses two rooms and status-dependent orb/portal positioning.
