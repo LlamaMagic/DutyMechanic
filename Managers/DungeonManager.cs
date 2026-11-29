@@ -83,7 +83,7 @@ internal static class DungeonManager
             // The Dusk Vigil duty profile registers territory 1366 through ProfileMechanics.
             // The Sohm Al duty profile registers territory 1064 through ProfileMechanics.
             // The Aery duty profile registers territory 1065 through ProfileMechanics.
-            { ZoneId.TheVault, typeof(Vault) },
+            // The Vault duty profile registers territory 1066 through ProfileMechanics.
             { ZoneId.TheGreatGubalLibrary, typeof(GreatGubalLibrary) },
             { ZoneId.TheAetherochemicalResearchFacility, typeof(AetherochemicalResearchFacility) },
             { ZoneId.TheAntitower, typeof(Antitower) },
