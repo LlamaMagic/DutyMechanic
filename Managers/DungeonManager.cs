@@ -107,7 +107,7 @@ internal static class DungeonManager
             // action set from activating in the mechanically different Extreme encounter.
             { ZoneId.ThePoolOfTribute, typeof(PoolOfTribute) },
             // The standalone Bardam profile registers territory 1143 through ProfileMechanics.
-            { ZoneId.DomaCastle, typeof(DomaCastle) },
+            // The standalone Doma Castle profile registers territory 1144 through ProfileMechanics.
             { ZoneId.Emanation, typeof(Emanation) },
             { ZoneId.CastrumAbania, typeof(CastrumAbania) },
             { ZoneId.AlaMhigo, typeof(AlaMhigo) },
@@ -218,8 +218,6 @@ internal static class DungeonManager
         {
             //Logger.Debug($"Current dungeon: {_currentDungeon?.ZoneId}, Current zone: {currentZoneId}, Clear flag: {_clear}");
             // Doma preserves the user’s SideStep setting across the base lifecycle.
-            if (_currentDungeon is DomaCastle departingDoma)
-                departingDoma.PrepareBoundary(leaving: true);
             if (_currentDungeon is DohnMheg departingDohn)
                 departingDohn.PrepareBoundary(leaving: true);
             // Preserve Ihuykatumu's borrowed SideStep state across the base callback.
@@ -237,8 +235,6 @@ internal static class DungeonManager
             {
                 //Logger.Debug($"Instantiating dungeon class {newDungeon}");
                 _currentDungeon = (AbstractDungeon)Activator.CreateInstance(newDungeon);
-                if (_currentDungeon is DomaCastle enteringDoma)
-                    enteringDoma.PrepareBoundary(leaving: false);
                 if (_currentDungeon is DohnMheg enteringDohn)
                     enteringDohn.PrepareBoundary(leaving: false);
                 if (_currentDungeon is Ihuykatumu enteringIhuykatumu)
