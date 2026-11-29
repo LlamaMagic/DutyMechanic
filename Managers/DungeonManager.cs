@@ -160,7 +160,7 @@ internal static class DungeonManager
             { ZoneId.AFatherFirst, typeof(FatherFirst) },
             { ZoneId.YakTel, typeof(FeatOfBrotherhood) },
             // The Ihuykatumu duty profile owns territory 1167 through ProfileMechanics.
-            { ZoneId.WorqorZormor, typeof(WorqorZormor) },
+            // The Worqor Zormor duty profile owns territory 1193 through ProfileMechanics.
             { ZoneId.WorqorLarDor, typeof(WorqorLarDor) },
             { ZoneId.SkydeepCenote, typeof(SkydeepCenote) },
             { ZoneId.Vanguard, typeof(Vanguard) },
