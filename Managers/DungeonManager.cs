@@ -170,7 +170,7 @@ internal static class DungeonManager
             // The Alexandria duty profile owns territory 1199 through ProfileMechanics.
             { ZoneId.YuweyawataFieldStation, typeof(YuweyawataFieldStation) },
             { ZoneId.SouthHorn, typeof(SouthHorn) },
-            { ZoneId.Underkeep, typeof(Underkeep) },
+            // The Underkeep duty profile owns territory 1266 through ProfileMechanics.
             // Normal Recollection has a dedicated territory, so it can be registered without
             // risking activation in the separate Extreme encounter.
             { ZoneId.Recollection, typeof(Recollection) },
