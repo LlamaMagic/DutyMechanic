@@ -1,3 +1,4 @@
+using ff14bot.Managers;
 using ff14bot.NeoProfile;
 using ff14bot.NeoProfiles;
 using DutyMechanic.Managers;
@@ -151,13 +152,29 @@ public static class ProfileMechanics
                 string.Equals(_current.ProfilePath, Path.GetFullPath(profilePath), StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>Runs the registered encounter for a caller that owns the bot coroutine instead of TreeStart.</summary>
+    /// <param name="lease">The exact active profile registration returned by the runtime.</param>
+    /// <returns>Whether the lease still owns the encounter and whether its tick owns further scheduling.</returns>
+    public static Task<(bool Registered, bool Handled)> RunAttachedAsync(IDisposable lease)
+        => lease is Registration
+            ? RunAsync(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path, lease)
+            : Task.FromResult((false, false));
+
     // The dispatcher owns invocation. Returning Registered separately from Handled prevents a
     // cooperative false result from also ticking a second mechanic handler in this scheduler pass.
-    internal static async Task<(bool Registered, bool Handled)> RunAsync(ushort zoneId, string profilePath)
+    internal static async Task<(bool Registered, bool Handled)> RunAsync(ushort zoneId, string profilePath,
+        IDisposable expectedLease = null)
     {
+        // A stale attached caller cannot validate, release, or tick a successor.
+        if (expectedLease != null)
+        {
+            lock (Gate)
+                if (!ReferenceEquals(_current, expectedLease)) return (false, false);
+        }
         Validate(zoneId, profilePath);
         Registration registration;
         lock (Gate) registration = _current;
+        if (expectedLease != null && !ReferenceEquals(registration, expectedLease)) return (false, false);
         if (registration == null) return (false, false);
         if (!registration.Generation.TryBegin(out var stamp, out var token)) return (true, false);
         try
