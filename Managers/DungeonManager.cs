@@ -36,10 +36,10 @@ internal static class DungeonManager
             // The standalone Bowl of Embers profile registers territory 1045 through ProfileMechanics.
             // Hard-mode clones/helpers share Ifrit's name row but use their own territory.
             // The standalone profile registers territory 292 through ProfileMechanics.
-            { ZoneId.Halatali, typeof(Halatali) },
+            // The legacy Halatali profile registers territory 162 through ProfileMechanics.
             // Halatali 7.1 is registered by its protected profile for territory 1245.
             // The standalone Qarn 7.2 profile registers territory 1267 through ProfileMechanics.
-            { ZoneId.DzemaelDarkhold, typeof(DzemaelDarkhold) },
+            // The legacy DzemaelDarkhold profile registers territory 171 through ProfileMechanics.
             // The standalone Toto-Rak profile registers territory 1039 through ProfileMechanics.
             // The standalone Haukke Manor profile registers territory 1040 through ProfileMechanics.
             // The standalone Brayflox profile registers territory 1041 through ProfileMechanics.
@@ -51,7 +51,7 @@ internal static class DungeonManager
             // The standalone profile registers territory 294 through ProfileMechanics.
             // Hard-mode floor collapse and bomb ordering do not use the normal NPC-follow handler.
             // The standalone profile registers territory 293 through ProfileMechanics.
-            { ZoneId.TheAurumVale, typeof(AurumVale) },
+            // The legacy AurumVale profile registers territory 172 through ProfileMechanics.
             // The Aurum Vale 7.4 profile registers territory 1331 through ProfileMechanics.
             // The standalone profile registers territory 1043 through ProfileMechanics.
             // The standalone profile registers territory 159 through ProfileMechanics.
