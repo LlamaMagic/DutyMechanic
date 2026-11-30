@@ -168,7 +168,7 @@ internal static class DungeonManager
             // The Everkeep duty profile owns territory 1200 through ProfileMechanics.
             // Territory 1202 is registered by its standalone profile.
             // The Alexandria duty profile owns territory 1199 through ProfileMechanics.
-            { ZoneId.YuweyawataFieldStation, typeof(YuweyawataFieldStation) },
+            // The Yuweyawata profile registers territory 1242 through ProfileMechanics.
             { ZoneId.SouthHorn, typeof(SouthHorn) },
             // The Underkeep duty profile owns territory 1266 through ProfileMechanics.
             // Normal Recollection has a dedicated territory, so it can be registered without
