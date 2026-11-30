@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Buddy.Coroutines;
 using Clio.Utilities;
 using DutyMechanic.Data;
+using DutyMechanic.Helpers;
 using DutyMechanic.Logging;
 using ff14bot;
 using ff14bot.AClasses;
@@ -36,6 +37,46 @@ public static class PoolOfTributeCoordinator
     private static uint shadowId, blockedShadowId;
 
     internal static string InputSnapshot => owner?.Snapshot ?? "unavailable";
+
+    // The 2026-11-02 live report described continuous wall-running during the
+    // lotus phase, but the failure-only movement buffer did not cover that window.
+    // Sample throughout the trial so post-avoidance drift outside the lotus phase
+    // remains visible. A destination alone does not prove the current input owner.
+    public static void CaptureClashMovement(ref DateTime clashTraceUntilUtc, ref DateTime nextClashTraceUtc)
+    {
+        if (!LoggingHelpers.MechanicDiagnosticsEnabled || Core.Player == null) return;
+        DateTime now = DateTime.UtcNow;
+        if (now < nextClashTraceUtc) return;
+        nextClashTraceUtc = now.AddSeconds(1);
+        try
+        {
+            var shadows = GameObjectManager.GetObjectsOfType<ff14bot.Objects.GameObject>(true, false)
+                .Where(actor => actor.IsValid && actor.IsVisible && actor.NpcId == 2008185).ToArray();
+            if (shadows.Length > 0) clashTraceUntilUtc = now.AddSeconds(5);
+            if (!DutyManager.InInstance || WorldManager.ZoneId != (uint)Data.ZoneId.ThePoolOfTribute) return;
+            var members = PartyManager.VisibleMembers.Where(member => member.IsInObjectManager)
+                .Select(member => member.BattleCharacter).Where(member => member != null && member.IsValid)
+                .Select(member => new PoolOfTributeClashPolicy.Member(member.ObjectId, member.ClassLevel,
+                    ClassJobRoles.Tanks.Contains(member.CurrentJob), member.IsAlive)).ToArray();
+            var election = PoolOfTributeClashPolicy.Select(members, (int)PartyManager.NumMembers);
+            string destination = Navigator.PlayerMover is SlideMover slide ? slide.LastMoveLocation.ToString() : "unavailable";
+            var target = Core.Player.CurrentTarget;
+            Logger.Information($"[PoolOfTribute] CLASH_TRACE utc={now:O} player={Core.Player.Location} " +
+                $"moving={MovementManager.IsMoving} mover={Navigator.PlayerMover?.GetType().Name ?? "none"} " +
+                $"lastMoveCommand={destination} escaping={AvoidanceManager.IsRunningOutOfAvoid} " +
+                $"target=0x{target?.ObjectId ?? 0:X8} targetable={target?.IsTargetable ?? false} " +
+                $"shadows={shadows.Length} targetable={shadows.Count(actor => actor.IsTargetable)} " +
+                $"partyMode={election.PartyMode} blocker=0x{election.BlockerId.GetValueOrDefault():X8} " +
+                $"visibleMembers={members.Length} partyMembers={PartyManager.NumMembers} " +
+                $"input=({InputSnapshot})");
+        }
+        catch (Exception ex)
+        {
+            // Optional telemetry must never interrupt combat if an object becomes invalid.
+            nextClashTraceUtc = now.AddSeconds(30);
+            Logger.Information("[PoolOfTribute] CLASH_TRACE unavailable: " + ex.GetType().Name);
+        }
+    }
 
     /// <summary>Advances encounter movement once on the existing bot-thread scheduler.</summary>
     /// <returns>True while the encounter must preempt ordinary profile movement.</returns>

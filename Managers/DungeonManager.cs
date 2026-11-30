@@ -105,7 +105,7 @@ internal static class DungeonManager
             // The Sirensong Sea profile registers territory 1142 through ProfileMechanics.
             // The story trial has a dedicated territory, preventing this conservative normal-mode
             // action set from activating in the mechanically different Extreme encounter.
-            { ZoneId.ThePoolOfTribute, typeof(PoolOfTribute) },
+            // The Pool of Tribute duty profile owns territory 674 through ProfileMechanics.
             // The standalone Bardam profile registers territory 1143 through ProfileMechanics.
             // The standalone Doma Castle profile registers territory 1144 through ProfileMechanics.
             // The standalone Emanation profile registers territory 719 through ProfileMechanics.
