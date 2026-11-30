@@ -23,9 +23,10 @@ internal static class TrialDeathRecovery
     private static DateTime nextAttempt;
     private static bool installed, deathRecorded;
 
-    // These profile trials use in-place raises rather than dungeon return travel.
+    // These trial profiles use the shared in-instance raise and return flow.
+    // Voidcast Dais has no dungeon return travel after a raise or arena reset.
     private static bool IsProfileTrial() =>
-        (WorldManager.ZoneId is 922 or 559 or 992) &&
+        (WorldManager.ZoneId is 922 or 559 or 992 or 1140) &&
         ProfileMechanics.Owns(WorldManager.ZoneId, ff14bot.NeoProfiles.NeoProfileManager.CurrentProfile?.Path);
 
     internal static void Update()
@@ -65,6 +66,27 @@ internal static class TrialDeathRecovery
         if (DateTime.UtcNow >= nextAttempt && ClientGameUiRevive.ReviveState == ReviveState.Dead)
         {
             nextAttempt = DateTime.UtcNow.AddSeconds(3);
+            if (WorldManager.ZoneId == 1140)
+            {
+                // The survey repeatedly held a visible Raise while dead.
+                // Require both the offer notification and the Raise status so
+                // an unrelated confirmation cannot consume the death hook.
+                if (!NotificationRevive.IsOpen || !Core.Me.HasAura(148))
+                    return Task.FromResult(true);
+
+                if (SelectYesno.IsOpen)
+                {
+                    Logger.Information("[TrialRecovery] Confirming the active Raise offer.");
+                    SelectYesno.Yes();
+                }
+                else
+                {
+                    Logger.Information("[TrialRecovery] Opening the active Raise offer.");
+                    NotificationRevive.Click();
+                }
+                return Task.FromResult(true);
+            }
+
             if (SelectYesno.IsOpen) ClientGameUiRevive.Revive();
             else if (NotificationRevive.IsOpen) NotificationRevive.Click();
         }
