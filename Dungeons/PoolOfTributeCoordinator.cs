@@ -21,8 +21,8 @@ using ff14bot.Pathing.Service_Navigation;
 namespace DutyMechanic.Dungeons;
 
 /// <summary>
-/// Owns normal Pool of Tribute's blade interaction and sword-finish positioning.
-/// The existing profile and AutoParty adapters may call this on the bot thread.
+/// Preserves blade interaction and sword-finish positioning for legacy AutoParty callers
+/// that have no attached Pool of Tribute profile.
 /// </summary>
 public static class PoolOfTributeCoordinator
 {
@@ -82,7 +82,16 @@ public static class PoolOfTributeCoordinator
     /// <returns>True while the encounter must preempt ordinary profile movement.</returns>
     public static bool Tick()
     {
-        try { return TickCore(); }
+        try
+        {
+            if (ProfileOwnsClash())
+            {
+                Reset();
+                return false;
+            }
+
+            return TickCore();
+        }
         catch (Exception ex)
         {
             // Transient actor or navigation failures release only this encounter's
@@ -275,6 +284,7 @@ public static class PoolOfTributeCoordinator
     public static void CheckLifecycle()
     {
         if (!initialized) return;
+        if (ProfileOwnsClash()) { Reset(); return; }
         if (!owner.IsCurrent || !owner.NavigationCurrent) { owner.Abandon(); Reset(); return; }
         if (!TreeRoot.IsRunning || !DutyManager.InInstance || WorldManager.ZoneId != Territory ||
             CommonBehaviors.IsLoading || Core.Me == null || !Core.Me.IsAlive) { Reset(); return; }
@@ -284,6 +294,10 @@ public static class PoolOfTributeCoordinator
         owner.CompleteDeferredOwned();
         owner.CompleteAbandonedTravel();
     }
+
+    // A lease still cleaning up owns the input channel until its release finishes.
+    private static bool ProfileOwnsClash() =>
+        ProfileMechanics.Owns((ushort)Territory, ff14bot.NeoProfiles.NeoProfileManager.CurrentProfile?.Path);
 
     private static void OnStop(BotBase bot) => Reset();
 
