@@ -23,6 +23,8 @@ namespace DutyMechanic;
 public class DutyMechanicPlugin : BotPlugin
 {
     private Composite _root;
+    private bool _restoreEncounterHook;
+    private readonly CompletedDutyRecovery _completedDutyRecovery = new();
     // Enable only when collecting encounter diagnostics during development.
     private const bool EnableMechanicDiagnostics = false;
     // The in-duty TreeStart decorator does not tick while the instance director is absent,
@@ -41,7 +43,7 @@ public class DutyMechanicPlugin : BotPlugin
     /// <inheritdoc/>
     public override string Description => "Handles advanced duty and boss mechanics. Formerly known as RBTrust/Trust.";
     /// <inheritdoc/>
-    public override Version Version => new(7, 5, 04282015, 31);
+    public override Version Version => new(7, 5, 04282015, 134);
     /// <inheritdoc/>
     public override bool WantButton => false;
 
@@ -73,6 +75,8 @@ public class DutyMechanicPlugin : BotPlugin
     /// <inheritdoc/>
     public override void OnDisabled()
     {
+        _restoreEncounterHook = false;
+        _completedDutyRecovery.Reset();
         ProfileMechanics.SetRuntimeEnabled(false);
         ResetEncounters();
         TreeRoot.OnStart -= OnBotStart;
@@ -92,11 +96,14 @@ public class DutyMechanicPlugin : BotPlugin
     public override void OnPulse()
     {
         ProfileMechanics.RetryRelease();
-        if (ProfileMechanics.HasRegistration)
+        ProfileMechanics.ValidateDuty(WorldManager.ZoneId);
+        if (_restoreEncounterHook)
         {
-            if (CommonBehaviors.IsLoading) ProfileMechanics.SetSuspendedActive(true);
-            else ProfileMechanics.Validate(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path);
+            _restoreEncounterHook = false;
+            if (TreeRoot.IsRunning && ProfileMechanics.HasRegistration)
+                AddHooks();
         }
+        _completedDutyRecovery.Pulse(DateTime.UtcNow);
         // Retry trial death recovery only when no other plugin owns the hooks.
         Dungeons.TrialDeathRecovery.Update();
         // Release boss movement and avoidance ownership even when a hook yields.
@@ -150,12 +157,7 @@ public class DutyMechanicPlugin : BotPlugin
             // Only a registered profile supplies encounter mechanics. Observation
             // runs on the bot thread and yields ownership during loading or death.
             if (ProfileMechanics.HasRegistration)
-            {
-                bool paused = CommonBehaviors.IsLoading || Core.Me == null || !Core.Me.IsValid || !Core.Me.IsAlive;
-                if (CommonBehaviors.IsLoading) ProfileMechanics.SetSuspendedActive(true);
-                else ProfileMechanics.SetSuspended(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path, paused);
-                if (!paused) ProfileMechanics.Observe(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path);
-            }
+                ProfileMechanics.Observe(WorldManager.ZoneId);
         }
 
         // Keep Royal Menagerie capture available while a yielding profile hook owns TreeStart.
@@ -195,6 +197,7 @@ public class DutyMechanicPlugin : BotPlugin
 
     private void AddHooks()
     {
+        _restoreEncounterHook = false;
         Logger.Information("Adding DutyMechanic Hook");
         DungeonManager.ClearCurrent();
         TreeHooks.Instance.AddHook("TreeStart", _root);
@@ -209,6 +212,8 @@ public class DutyMechanicPlugin : BotPlugin
 
     private void OnBotStop(BotBase bot)
     {
+        _restoreEncounterHook = false;
+        _completedDutyRecovery.Reset();
         ResetEncounters();
         RemoveHooks();
         LoggingHelpers.UpdateMechanicDiagnostics(false);
@@ -238,7 +243,12 @@ public class DutyMechanicPlugin : BotPlugin
 
     private void OnHooksCleared(object sender, EventArgs e)
     {
-        ResetEncounters();
+        // Hook rebuilds can occur within the same bot run. Put the dispatcher
+        // back on the next pulse, after the host finishes rebuilding its hooks.
+        if (TreeRoot.IsRunning && ProfileMechanics.HasRegistration)
+            _restoreEncounterHook = true;
+        else
+            ResetEncounters();
         RemoveHooks();
         LoggingHelpers.UpdateMechanicDiagnostics(false);
     }
@@ -256,10 +266,10 @@ public class DutyMechanicPlugin : BotPlugin
     private async Task<bool> RunTrust()
     {
         // Keep ready-check handling for trials whose existing owner supplied it.
-        if ((WorldManager.ZoneId is 922 or 559 or 992) && ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
+        if ((WorldManager.ZoneId is 922 or 559 or 992) && ProfileMechanics.Owns(WorldManager.ZoneId))
             await UsefulTasks.HandleReadyCheck();
 
-        if (ProfileMechanics.Owns(WorldManager.ZoneId, NeoProfileManager.CurrentProfile?.Path))
+        if (ProfileMechanics.Owns(WorldManager.ZoneId))
         {
             if (WorldManager.ZoneId is (ushort)ZoneId.Sastaha
                 or (ushort)ZoneId.TheTamTaraDeepcroft

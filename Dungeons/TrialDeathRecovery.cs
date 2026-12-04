@@ -36,7 +36,7 @@ internal static class TrialDeathRecovery
     private static bool IsProfileTrial() =>
         IsAbyssalFractureProfile() ||
         (WorldManager.ZoneId is 922 or 559 or 992 or 1140) &&
-        ProfileMechanics.Owns(WorldManager.ZoneId, ff14bot.NeoProfiles.NeoProfileManager.CurrentProfile?.Path);
+        ProfileMechanics.Owns(WorldManager.ZoneId);
 
     internal static void Update()
     {

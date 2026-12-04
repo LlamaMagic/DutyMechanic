@@ -297,7 +297,7 @@ public static class PoolOfTributeCoordinator
 
     // A lease still cleaning up owns the input channel until its release finishes.
     private static bool ProfileOwnsClash() =>
-        ProfileMechanics.Owns((ushort)Territory, ff14bot.NeoProfiles.NeoProfileManager.CurrentProfile?.Path);
+        ProfileMechanics.Owns((ushort)Territory);
 
     private static void OnStop(BotBase bot) => Reset();
 

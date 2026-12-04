@@ -1,5 +1,11 @@
 DutyMechanic Changelog
 
+7.5.4282015.134 12/04/2026
+
+Duty recovery
+- Keep registered mechanics active for the same duty when a raise or return to the start reloads the profile.
+- After a live-party clear, return dead characters to the start when the native return prompt is available and no party raise is pending.
+
 7.5.4282015.31 11/19/2026
 
 Halatali

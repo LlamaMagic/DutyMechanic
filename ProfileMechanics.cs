@@ -1,3 +1,6 @@
+using ff14bot;
+using ff14bot.Behavior;
+using ff14bot.Directors;
 using ff14bot.Managers;
 using ff14bot.NeoProfile;
 using ff14bot.NeoProfiles;
@@ -30,13 +33,13 @@ public static class ProfileMechanics
         => Data.PartyMembers.AllPartyMemberIds.Contains((Data.PartyMemberId)npcId);
 
     private static readonly object Gate = new();
-    private static readonly BotEvents.NeoProfile.NewProfileLoadedDelegate ProfileChanged = _ => Clear();
+    private static int _nextId;
     private static Registration _current;
     private static Registration _pendingRelease;
     private static bool _releasing;
     private static bool _runtimeEnabled;
 
-    /// <summary>Registers the active profile's mechanic callback until its lease or lifecycle ends.</summary>
+    /// <summary>Registers the active profile's mechanic callback for the entered duty, across profile loads.</summary>
     /// <param name="zoneId">Nonzero territory with no built-in DutyMechanic handler.</param>
     /// <param name="runAsync">Cooperative bot-thread callback. Observe cancellation and never own a second movement channel.</param>
     /// <param name="cleanup">Releases only this registration's state; must not register a successor during cleanup.</param>
@@ -93,6 +96,11 @@ public static class ProfileMechanics
         if (cleanup == null) throw new ArgumentNullException(nameof(cleanup));
         var profilePath = NeoProfileManager.CurrentProfile?.Path;
         if (string.IsNullOrWhiteSpace(profilePath)) throw new InvalidOperationException("A loaded profile is required.");
+        profilePath = Path.GetFullPath(profilePath);
+        // A territory identifies a map. Confirm duty entry so a registration cannot bind
+        // to the next visit to that map while the player is still outside the instance.
+        if (CommonBehaviors.IsLoading || WorldManager.ZoneId != zoneId || !DutyManager.InInstance)
+            throw new InvalidOperationException("The duty must be entered before registering profile mechanics.");
         // This profile-owned trial requires a fault callback so the route can
         // leave and retry safely rather than silently falling back.
         if (zoneId == 922 && onFault == null)
@@ -104,10 +112,12 @@ public static class ProfileMechanics
         {
             if (!_runtimeEnabled)
                 throw new InvalidOperationException("Duty Mechanic is not enabled.");
+            if (_current != null && _current.ZoneId == zoneId && IsOrigin(_current, profilePath))
+                return _current;
             if (_current != null || _releasing)
                 throw new InvalidOperationException("The previous profile mechanic must finish releasing first.");
-            _current = new Registration(zoneId, Path.GetFullPath(profilePath), runAsync, cleanup, onFault, observe, suspend ?? cleanup);
-            BotEvents.NeoProfile.OnNewProfileLoaded += ProfileChanged;
+            _current = new Registration(++_nextId, zoneId, profilePath, runAsync, cleanup, onFault, observe, suspend ?? cleanup);
+            Logger.Information("[ProfileMechanics] Registered #{0} in territory {1} from {2}.", _current.Id, zoneId, profilePath);
             return _current;
         }
     }
@@ -129,9 +139,12 @@ public static class ProfileMechanics
     {
         string profilePath = NeoProfileManager.CurrentProfile?.Path;
         lock (Gate)
-            return _current != null && _current.ZoneId == zoneId && !string.IsNullOrWhiteSpace(profilePath) &&
-                string.Equals(_current.ProfilePath, Path.GetFullPath(profilePath), StringComparison.OrdinalIgnoreCase);
+            return _current != null && _current.ZoneId == zoneId && IsOrigin(_current, profilePath);
     }
+
+    private static bool IsOrigin(Registration registration, string profilePath)
+        => !string.IsNullOrWhiteSpace(profilePath) &&
+            string.Equals(registration.ProfilePath, Path.GetFullPath(profilePath), StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// Gets the current profile mechanic's first failure, or null while it has
@@ -144,12 +157,10 @@ public static class ProfileMechanics
 
     // Faulted and suspended registrations remain owners: falling back to the
     // built-in pulse during cleanup would create competing movement lifetimes.
-    internal static bool Owns(ushort zoneId, string profilePath)
+    internal static bool Owns(ushort zoneId)
     {
         lock (Gate)
-            return (_pendingRelease != null && _pendingRelease.ZoneId == zoneId) ||
-                (_current != null && _current.ZoneId == zoneId && !string.IsNullOrWhiteSpace(profilePath) &&
-                string.Equals(_current.ProfilePath, Path.GetFullPath(profilePath), StringComparison.OrdinalIgnoreCase));
+            return _pendingRelease?.ZoneId == zoneId || _current?.ZoneId == zoneId;
     }
 
     /// <summary>Runs the registered encounter for a caller that owns the bot coroutine instead of TreeStart.</summary>
@@ -171,16 +182,17 @@ public static class ProfileMechanics
             lock (Gate)
                 if (!ReferenceEquals(_current, expectedLease)) return (false, false);
         }
-        Validate(zoneId, profilePath);
-        Registration registration;
-        lock (Gate) registration = _current;
+        Registration registration = RefreshDuty(zoneId);
         if (expectedLease != null && !ReferenceEquals(registration, expectedLease)) return (false, false);
         if (registration == null) return (false, false);
         if (!registration.Generation.TryBegin(out var stamp, out var token)) return (true, false);
         try
         {
             bool handled = await registration.RunAsync(token);
-            lock (Gate) return (true, ReferenceEquals(_current, registration) && registration.Generation.Finish(stamp) && handled);
+            bool finished;
+            lock (Gate) finished = ReferenceEquals(_current, registration) && registration.Generation.Finish(stamp);
+            if (finished) LogDispatchedProfile(registration, profilePath);
+            return (true, finished && handled);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
@@ -197,11 +209,9 @@ public static class ProfileMechanics
 
     // Pulse and scheduler share a registration, not an input owner. Observation
     // cannot yield and is suppressed while the current generation is suspended.
-    internal static void Observe(ushort zoneId, string profilePath)
+    internal static void Observe(ushort zoneId)
     {
-        Validate(zoneId, profilePath);
-        Registration registration;
-        lock (Gate) registration = _current;
+        Registration registration = RefreshDuty(zoneId);
         if (registration == null) return;
         if (registration.Generation.Faulted)
         {
@@ -214,23 +224,23 @@ public static class ProfileMechanics
         catch (Exception ex) { Fail(registration, ex); }
     }
 
-    internal static void SetSuspended(ushort zoneId, string profilePath, bool suspended)
-    {
-        Validate(zoneId, profilePath);
-        SetSuspendedActive(suspended);
-    }
+    internal static void ValidateDuty(ushort zoneId) => RefreshDuty(zoneId);
 
-    // Loading can temporarily make the zone unavailable. Suspend the existing
-    // owner before reading identity again rather than treating zone zero as exit.
-    internal static void SetSuspendedActive(bool suspended)
+    private static void SetSuspended(Registration registration, bool suspended)
     {
-        Registration registration;
-        lock (Gate) registration = _current;
-        if (registration == null) return;
-        if (!suspended) { registration.Generation.Resume(); return; }
+        if (!suspended)
+        {
+            if (registration.Generation.Resume())
+                Logger.Information("[ProfileMechanics] Resumed #{0} in territory {1}.", registration.Id, registration.ZoneId);
+            return;
+        }
         try
         {
-            if (registration.Generation.Suspend()) registration.Suspend();
+            if (registration.Generation.Suspend())
+            {
+                Logger.Information("[ProfileMechanics] Suspended #{0} in territory {1}.", registration.Id, registration.ZoneId);
+                registration.Suspend();
+            }
         }
         catch (CoroutineStoppedException) { throw; }
         catch (Exception ex) { Fail(registration, ex); }
@@ -268,13 +278,39 @@ public static class ProfileMechanics
         catch (Exception cleanupError) { Logger.Error("Profile mechanic cleanup failed; will retry: {0}", cleanupError); }
     }
 
-    internal static void Validate(ushort zoneId, string profilePath)
+    private static Registration RefreshDuty(ushort zoneId)
     {
         Registration registration;
         lock (Gate) registration = _current;
-        if (registration != null && (registration.ZoneId != zoneId || string.IsNullOrWhiteSpace(profilePath) ||
-            !string.Equals(registration.ProfilePath, Path.GetFullPath(profilePath), StringComparison.OrdinalIgnoreCase)))
+        if (registration == null) return null;
+
+        // Duty membership can be read outside TreeStart, so even two visits to the
+        // same territory get separate registrations. Unreadable world state is a pause.
+        if (CommonBehaviors.IsLoading || zoneId == 0 || Core.Me is not { IsValid: true })
+        {
+            SetSuspended(registration, true);
+            return registration;
+        }
+
+        if (zoneId != registration.ZoneId || !DutyManager.InInstance)
+        {
             Release(registration);
+            return null;
+        }
+
+        SetSuspended(registration, !Core.Me.IsAlive || DirectorManager.ActiveDirector is not InstanceContentDirector);
+        return registration;
+    }
+
+    private static void LogDispatchedProfile(Registration registration, string profilePath)
+    {
+        if (string.Equals(registration.LastDispatchedProfile, profilePath, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        registration.LastDispatchedProfile = profilePath;
+        if (!IsOrigin(registration, profilePath))
+            Logger.Information("[ProfileMechanics] Dispatched #{0} in territory {1} under {2}; in combat: {3}.",
+                registration.Id, registration.ZoneId, profilePath, Core.Me?.InCombat == true);
     }
 
     internal static void Clear()
@@ -292,7 +328,6 @@ public static class ProfileMechanics
             _current = null;
             _releasing = true;
             _pendingRelease = registration;
-            BotEvents.NeoProfile.OnNewProfileLoaded -= ProfileChanged;
         }
         // No successor may register while old cleanup runs. Clear ownership first so reentrant
         // disposal is harmless, then cancel before cleanup so pending work sees its revoked token.
@@ -300,6 +335,7 @@ public static class ProfileMechanics
         catch (CoroutineStoppedException) { throw; }
         catch (Exception error) { Logger.Error("Profile mechanic cancellation during release failed: {0}", error); }
         RetryRelease();
+        Logger.Information("[ProfileMechanics] Retired #{0} in territory {1}.", registration.Id, registration.ZoneId);
     }
 
     // A failed cleanup must fence successors and the old built-in owner. Keep
@@ -323,6 +359,7 @@ public static class ProfileMechanics
 
     private sealed class Registration : IDisposable
     {
+        internal readonly int Id;
         internal readonly ushort ZoneId;
         internal readonly string ProfilePath;
         internal readonly Func<CancellationToken, Task<bool>> RunAsync;
@@ -331,14 +368,17 @@ public static class ProfileMechanics
         internal readonly Action<string> OnFault;
         internal readonly Action<CancellationToken> Observe;
         internal readonly ProfileMechanicGeneration Generation = new();
+        internal string LastDispatchedProfile;
         internal bool CleanupPending, FaultNotified;
         internal DateTime NextCleanup, NextReleaseCleanup;
 
-        internal Registration(ushort zoneId, string profilePath, Func<CancellationToken, Task<bool>> runAsync, Action cleanup,
+        internal Registration(int id, ushort zoneId, string profilePath, Func<CancellationToken, Task<bool>> runAsync, Action cleanup,
             Action<string> onFault, Action<CancellationToken> observe, Action suspend)
         {
+            Id = id;
             ZoneId = zoneId;
             ProfilePath = profilePath;
+            LastDispatchedProfile = profilePath;
             RunAsync = runAsync;
             Cleanup = cleanup;
             Suspend = suspend;
