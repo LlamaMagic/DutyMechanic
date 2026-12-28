@@ -135,9 +135,6 @@ internal static class DungeonManager
             // The Matoya's Relict duty profile owns territory 933 through ProfileMechanics.
             // The Paglth'an duty profile owns territory 938 through ProfileMechanics.
             // The Shisui duty profile registers territory 1367 through ProfileMechanics.
-            { ZoneId.EurekaAnemos, typeof(EurekaAnemos) },
-            { ZoneId.EurekaPagos, typeof(EurekaPagos) },
-            { ZoneId.EurekaPyros, typeof(EurekaPyros) },
 
             // 6.0 - Endwalker
             // The Tower of Zot duty profile owns territory 952 through ProfileMechanics.

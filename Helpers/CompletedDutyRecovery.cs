@@ -41,7 +41,9 @@ internal sealed class CompletedDutyRecovery
             return;
         }
 
-        if (!DutyManager.InInstance || WorldManager.InPvP)
+        // This pulse runs independently of the encounter hook. A field
+        // timeout must never authorize the dungeon's automatic Return.
+        if (!DutyManager.InInstance || WorldManager.InPvP || DutyMechanicPlugin.IsEureka(WorldManager.ZoneId))
         {
             Reset();
             return;

@@ -43,7 +43,7 @@ public class DutyMechanicPlugin : BotPlugin
     /// <inheritdoc/>
     public override string Description => "Handles advanced duty and boss mechanics. Formerly known as RBTrust/Trust.";
     /// <inheritdoc/>
-    public override Version Version => new(7, 5, 04282015, 134);
+    public override Version Version => new(7, 5, 04282015, 135);
     /// <inheritdoc/>
     public override bool WantButton => false;
 
@@ -253,14 +253,15 @@ public class DutyMechanicPlugin : BotPlugin
         LoggingHelpers.UpdateMechanicDiagnostics(false);
     }
 
+    // Anemos, Pagos, Pyros and Hydatos can report an active instance.
+    // Leave movement and KO decisions to the field owner even on that path.
+    internal static bool IsEureka(ushort territory) => territory is 732 or 763 or 795 or 827;
+
     private static bool CanTrust()
     {
-        if (LoadingHelpers.IsInInstance || WorldManager.ZoneId is (ushort)ZoneId.UltimaThule or (ushort)ZoneId.SouthHorn or (ushort)ZoneId.EurekaAnemos or (ushort)ZoneId.EurekaPagos or (ushort)ZoneId.EurekaPyros)
-        {
-            return true;
-        }
-
-        return false;
+        ushort zone = WorldManager.ZoneId;
+        return !IsEureka(zone) && (LoadingHelpers.IsInInstance ||
+            zone is (ushort)ZoneId.UltimaThule or (ushort)ZoneId.SouthHorn);
     }
 
     private async Task<bool> RunTrust()
